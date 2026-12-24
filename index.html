@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GUILD ELITE - Буст аккаунтов Monster Hunter Wilds (PC / Steam)</title>
-  <meta name="description" content="Ручной буст аккаунтов Monster Hunter Wilds на ПК (Steam) командой из 1-2 человек: 1-100 HR, закалённые и архизакалённые монстры, Гогмазиос, подготовка к DLC Ascendance." />
+  <title>GUILD ELITE - Буст аккаунтов Monster Hunter Wilds (PC)</title>
+  <meta name="description" content="Ручной буст и фарм в Monster Hunter Wilds на ПК (любой игровой сервис) командой из 1-2 человек: 1-100 HR, закалённые и архизакалённые монстры, Гогмазиос, подготовка к DLC Ascendance." />
 
-  <!-- Google Fonts: Oswald, Cormorant Garamond, Manrope (Cyrillic) -->
+  <!-- Google Fonts: Oswald, Cormorant Garamond, Manrope (Full Cyrillic) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -18,16 +18,16 @@
       theme: {
         extend: {
           colors: {
-            obsidian: '#080A0D',
-            slateDark: '#10141A',
-            slateCard: '#141922',
+            obsidian: '#07090C',
+            obsidianSoft: '#0D1117',
+            slateCard: '#131820',
             guildGold: '#D8AE5E',
-            guildGoldBright: '#F0C978',
-            tempered: '#9D5CFF',
-            archCrimson: '#E53935',
-            archBright: '#FF3B30',
+            guildGoldBright: '#F2D28B',
+            parchment: '#EAE4D8',
+            ash: '#9AA3B0',
+            tempered: '#9B5DE5',
+            archCrimson: '#E03E3E',
             ascendTeal: '#2DD4BF',
-            ascendGold: '#E5B95C',
           },
           fontFamily: {
             display: ['Oswald', 'sans-serif'],
@@ -41,15 +41,16 @@
 
   <style>
     :root {
-      --bg-obsidian: #080A0D;
-      --bg-surface: #10141A;
-      --bg-card: #141922;
+      --bg-obsidian: #07090C;
+      --bg-surface: #0D1117;
+      --bg-card: #131820;
       --gold: #D8AE5E;
-      --gold-bright: #F0C978;
-      --tempered: #9D5CFF;
-      --crimson: #E53935;
+      --gold-bright: #F2D28B;
+      --parchment: #EAE4D8;
+      --ash: #9AA3B0;
+      --tempered: #9B5DE5;
+      --crimson: #E03E3E;
       --teal: #2DD4BF;
-      --border-hairline: rgba(212, 175, 55, 0.18);
     }
 
     * {
@@ -58,19 +59,19 @@
 
     body {
       background-color: var(--bg-obsidian);
-      color: #E5E7EB;
+      color: var(--parchment);
       font-family: 'Manrope', sans-serif;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Subtle Film Grain / Noise Overlay */
+    /* Subtle Film Grain Overlay */
     .noise-overlay {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 50;
-      opacity: 0.035;
+      opacity: 0.032;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
@@ -79,17 +80,17 @@
       width: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #080A0D;
+      background: #07090C;
     }
     ::-webkit-scrollbar-thumb {
       background: rgba(216, 174, 94, 0.28);
       border-radius: 4px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(216, 174, 94, 0.5);
+      background: rgba(216, 174, 94, 0.52);
     }
 
-    /* Guild Double-Line Divider */
+    /* Guild Double-Line Hairline Divider */
     .guild-divider {
       position: relative;
       height: 1px;
@@ -99,18 +100,18 @@
       content: '';
       position: absolute;
       top: 4px;
-      left: 12%;
-      right: 12%;
+      left: 14%;
+      right: 14%;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(216, 174, 94, 0.16), transparent);
+      background: linear-gradient(90deg, transparent, rgba(216, 174, 94, 0.14), transparent);
     }
 
-    /* Glassmorphic AAA Card with Directional Hover Sheen */
+    /* Frosted-Glass Obsidian Cards with Directional Hover Sheen */
     .guild-card {
       position: relative;
-      background: linear-gradient(160deg, rgba(20, 25, 34, 0.92) 0%, rgba(12, 15, 21, 0.96) 100%);
+      background: linear-gradient(160deg, rgba(19, 24, 32, 0.92) 0%, rgba(11, 14, 20, 0.96) 100%);
       border: 1px solid rgba(216, 174, 94, 0.18);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
       overflow: hidden;
     }
 
@@ -118,9 +119,9 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 0%), rgba(216, 174, 94, 0.09), transparent 45%);
+      background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 0%), rgba(216, 174, 94, 0.09), transparent 45%);
       opacity: 0;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.32s ease;
       pointer-events: none;
     }
 
@@ -132,51 +133,51 @@
       transform: translateY(-4px);
     }
 
-    /* Accent Variants */
+    /* Elemental Tier Accents */
     .card-gold:hover {
-      border-color: rgba(240, 201, 120, 0.55);
-      box-shadow: 0 20px 50px -20px rgba(216, 174, 94, 0.25);
+      border-color: rgba(242, 210, 139, 0.55);
+      box-shadow: 0 22px 50px -22px rgba(216, 174, 94, 0.25);
     }
 
     .card-tempered {
-      border-color: rgba(157, 92, 255, 0.24);
+      border-color: rgba(155, 93, 229, 0.25);
     }
     .card-tempered::before {
-      background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 0%), rgba(157, 92, 255, 0.13), transparent 45%);
+      background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 0%), rgba(155, 93, 229, 0.13), transparent 45%);
     }
     .card-tempered:hover {
-      border-color: rgba(157, 92, 255, 0.65);
-      box-shadow: 0 20px 50px -20px rgba(157, 92, 255, 0.28);
+      border-color: rgba(155, 93, 229, 0.65);
+      box-shadow: 0 22px 50px -22px rgba(155, 93, 229, 0.28);
     }
 
     .card-crimson {
-      border-color: rgba(229, 57, 53, 0.26);
+      border-color: rgba(224, 62, 62, 0.26);
     }
     .card-crimson::before {
-      background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 0%), rgba(229, 57, 53, 0.13), transparent 45%);
+      background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 0%), rgba(224, 62, 62, 0.13), transparent 45%);
     }
     .card-crimson:hover {
-      border-color: rgba(255, 59, 48, 0.68);
-      box-shadow: 0 20px 50px -20px rgba(229, 57, 53, 0.3);
+      border-color: rgba(224, 62, 62, 0.68);
+      box-shadow: 0 22px 50px -22px rgba(224, 62, 62, 0.3);
     }
 
     .card-ascend {
-      border-color: rgba(45, 212, 191, 0.28);
-      background: linear-gradient(135deg, rgba(14, 24, 30, 0.94) 0%, rgba(16, 20, 26, 0.96) 55%, rgba(24, 21, 14, 0.94) 100%);
+      border-color: rgba(45, 212, 191, 0.3);
+      background: linear-gradient(135deg, rgba(13, 24, 29, 0.95) 0%, rgba(13, 17, 23, 0.97) 55%, rgba(24, 21, 14, 0.95) 100%);
     }
     .card-ascend::before {
       background: radial-gradient(700px circle at var(--mx, 50%) var(--my, 0%), rgba(45, 212, 191, 0.12), transparent 50%);
     }
     .card-ascend:hover {
       border-color: rgba(45, 212, 191, 0.65);
-      box-shadow: 0 24px 60px -20px rgba(45, 212, 191, 0.22);
+      box-shadow: 0 24px 60px -22px rgba(45, 212, 191, 0.22);
     }
 
-    /* Corner Filigree Brackets */
+    /* Ornate Thin Gold Corner Brackets */
     .corner-brackets::after {
       content: '';
       position: absolute;
-      inset: 6px;
+      inset: 7px;
       pointer-events: none;
       background:
         linear-gradient(to right, currentColor 1px, transparent 1px) 0 0,
@@ -188,84 +189,68 @@
         linear-gradient(to left, currentColor 1px, transparent 1px) 100% 100%,
         linear-gradient(to top, currentColor 1px, transparent 1px) 100% 100%;
       background-repeat: no-repeat;
-      background-size: 12px 12px;
-      opacity: 0.35;
+      background-size: 13px 13px;
+      opacity: 0.38;
     }
 
     /* Monster Icon Tiles */
     .monster-tile-tempered {
-      background: linear-gradient(145deg, rgba(24, 16, 40, 0.95), rgba(14, 10, 24, 0.98));
-      border: 1px solid rgba(157, 92, 255, 0.55);
-      box-shadow: 0 0 14px rgba(157, 92, 255, 0.22), inset 0 0 10px rgba(157, 92, 255, 0.14);
+      background: linear-gradient(145deg, rgba(24, 16, 40, 0.95), rgba(13, 10, 24, 0.98));
+      border: 1px solid rgba(155, 93, 229, 0.55);
+      box-shadow: 0 0 14px rgba(155, 93, 229, 0.2), inset 0 0 10px rgba(155, 93, 229, 0.14);
     }
     .monster-tile-crimson {
       background: linear-gradient(145deg, rgba(40, 14, 16, 0.95), rgba(22, 10, 12, 0.98));
-      border: 1px solid rgba(255, 59, 48, 0.6);
-      box-shadow: 0 0 14px rgba(229, 57, 53, 0.25), inset 0 0 10px rgba(229, 57, 53, 0.15);
+      border: 1px solid rgba(224, 62, 62, 0.6);
+      box-shadow: 0 0 14px rgba(224, 62, 62, 0.22), inset 0 0 10px rgba(224, 62, 62, 0.14);
     }
 
-    /* Buttons */
+    /* Primary & Secondary Buttons */
     .btn-gold {
       background: linear-gradient(135deg, #D8AE5E 0%, #B88A38 100%);
-      color: #080A0D;
+      color: #07090C;
       font-weight: 700;
       transition: all 0.25s ease;
       box-shadow: 0 6px 24px -6px rgba(216, 174, 94, 0.45);
     }
     .btn-gold:hover {
-      background: linear-gradient(135deg, #F0C978 0%, #D8AE5E 100%);
+      background: linear-gradient(135deg, #F2D28B 0%, #D8AE5E 100%);
       transform: translateY(-1px);
-      box-shadow: 0 10px 28px -6px rgba(240, 201, 120, 0.6);
+      box-shadow: 0 10px 28px -6px rgba(242, 210, 139, 0.6);
     }
 
     .btn-outline-gold {
       background: rgba(216, 174, 94, 0.06);
       border: 1px solid rgba(216, 174, 94, 0.4);
-      color: #F0C978;
+      color: #F2D28B;
       transition: all 0.25s ease;
     }
     .btn-outline-gold:hover {
       background: rgba(216, 174, 94, 0.15);
-      border-color: #F0C978;
+      border-color: #F2D28B;
       transform: translateY(-1px);
     }
 
     /* Scroll Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* Hero Tilt Card */
-    .tilt-card {
-      transform-style: preserve-3d;
-      transition: transform 0.18s ease-out;
-    }
-
-    /* FAQ Accordion */
-    .faq-content {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.3s ease;
-    }
-    .faq-item[data-open="true"] .faq-content {
-      grid-template-rows: 1fr;
-    }
-    .faq-item[data-open="true"] .faq-chevron {
-      transform: rotate(180deg);
-    }
-
     /* Form Controls */
     .guild-input {
-      background: rgba(8, 10, 13, 0.85);
+      background: rgba(7, 9, 12, 0.88);
       border: 1px solid rgba(216, 174, 94, 0.22);
-      color: #F3F4F6;
+      color: #EAE4D8;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .guild-input::placeholder {
+      color: #6B7280;
     }
     .guild-input:focus {
       outline: none;
@@ -273,10 +258,11 @@
       box-shadow: 0 0 0 3px rgba(216, 174, 94, 0.15);
     }
 
-    /* Radio Service Selector */
+    /* Radio & Pill Selectors */
     .service-radio:checked + label {
-      border-color: #F0C978;
-      background: rgba(216, 174, 94, 0.12);
+      border-color: #F2D28B;
+      background: rgba(216, 174, 94, 0.13);
+      color: #FFFFFF;
       box-shadow: 0 0 18px rgba(216, 174, 94, 0.16);
     }
 
@@ -293,67 +279,68 @@
   </style>
 </head>
 <body class="selection:bg-guildGold/30 selection:text-guildGoldBright">
-  <!-- Subtle grain texture -->
+  <!-- Subtle Grain Texture -->
   <div class="noise-overlay" aria-hidden="true"></div>
 
-  <!-- Toast Notification (replaces alert) -->
+  <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-6 right-6 z-[60] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
-    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-slateCard/95 border border-guildGold/40 shadow-2xl backdrop-blur-md">
+    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-slateCard/95 border border-guildGold/45 shadow-2xl backdrop-blur-md">
       <svg class="w-5 h-5 text-guildGoldBright shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
       </svg>
-      <span id="toast-message" class="text-sm font-medium text-gray-100">Текст заявки скопирован</span>
+      <span id="toast-message" class="text-sm font-medium text-parchment">Скопировано!</span>
     </div>
   </div>
 
-  <!-- ==================== STICKY NAVIGATION ==================== -->
+  <!-- ==================== 1. STICKY HEADER / NAV ==================== -->
   <header class="sticky top-0 z-40 bg-obsidian/85 backdrop-blur-xl border-b border-guildGold/15">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-20">
-        <!-- Brand -->
+        <!-- Brand Logo -->
         <a href="#top" class="flex items-center gap-3 group">
-          <!-- Custom Guild Crest SVG -->
           <div class="w-10 h-10 rounded-lg bg-slateCard border border-guildGold/35 flex items-center justify-center group-hover:border-guildGoldBright transition-colors">
             <svg class="w-7 h-7 text-guildGoldBright" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M32 5L52 14V31C52 44.5 43.2 54.5 32 59C20.8 54.5 12 44.5 12 31V14L32 5Z" stroke="currentColor" stroke-width="2.5" fill="rgba(216,174,94,0.08)"/>
               <path d="M32 11L46 17.5V30.5C46 40.5 39.8 48.2 32 52C24.2 48.2 18 40.5 18 30.5V17.5L32 11Z" stroke="currentColor" stroke-width="1.2" opacity="0.6"/>
               <path d="M32 16L36 28L46 31L36 34L32 46L28 34L18 31L28 28L32 16Z" fill="currentColor"/>
-              <circle cx="32" cy="31" r="3" fill="#080A0D"/>
+              <circle cx="32" cy="31" r="3" fill="#07090C"/>
             </svg>
           </div>
           <div class="leading-tight">
-            <div class="font-display text-lg sm:text-xl font-bold tracking-[0.14em] text-white group-hover:text-guildGoldBright transition-colors">
+            <div class="font-display text-lg sm:text-xl font-bold tracking-[0.14em] text-parchment group-hover:text-guildGoldBright transition-colors">
               GUILD ELITE
             </div>
             <div class="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] text-guildGold/85 uppercase">
-              MH WILDS · PC / STEAM
+              MH WILDS • PC
             </div>
           </div>
         </a>
 
-        <!-- Desktop Nav -->
-        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-300">
-          <a href="#services" class="hover:text-guildGoldBright transition-colors">Контракты</a>
-          <a href="#ascendance" class="hover:text-guildGoldBright transition-colors">Комбо Ascendance</a>
+        <!-- Desktop Nav Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-ash">
+          <a href="#services" class="hover:text-guildGoldBright transition-colors">Услуги</a>
+          <a href="#ascendance" class="hover:text-guildGoldBright transition-colors">Комбо DLC</a>
           <a href="#how-it-works" class="hover:text-guildGoldBright transition-colors">Как работаем</a>
-          <a href="#order" class="hover:text-guildGoldBright transition-colors">Оставить заявку</a>
+          <a href="#payment" class="hover:text-guildGoldBright transition-colors">Оплата</a>
+          <a href="#order" class="hover:text-guildGoldBright transition-colors">Заявка</a>
         </nav>
 
-        <!-- Live MSK Status + Desktop CTA + Mobile Hamburger -->
+        <!-- Live MSK Badge + Telegram CTA + Mobile Hamburger -->
         <div class="flex items-center gap-3">
           <div class="hidden xl:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slateCard/90 border border-guildGold/20 text-xs">
             <span data-msk-dot class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span data-msk-clock class="text-gray-300 font-mono">--:-- МСК</span>
+            <span data-msk-status-short class="text-parchment font-medium">В работе (МСК)</span>
+            <span data-msk-clock class="text-ash font-mono pl-1 border-l border-white/10">--:--</span>
           </div>
 
           <a href="#" data-tg-link class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg btn-gold text-sm tracking-wide">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
               <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
             </svg>
-            Написать в Telegram
+            Telegram
           </a>
 
-          <button id="mobile-menu-btn" type="button" aria-label="Открыть меню" class="lg:hidden p-2.5 rounded-lg bg-slateCard border border-guildGold/25 text-gray-200 hover:border-guildGold">
+          <button id="mobile-menu-btn" type="button" aria-label="Открыть меню" class="lg:hidden p-2.5 rounded-lg bg-slateCard border border-guildGold/25 text-parchment hover:border-guildGold">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -362,13 +349,19 @@
       </div>
     </div>
 
-    <!-- Mobile Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-slateDark/98 border-b border-guildGold/20 backdrop-blur-xl">
-      <div class="px-4 pt-3 pb-5 space-y-2">
-        <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-guildGold/10 hover:text-guildGoldBright">Контракты</a>
-        <a href="#ascendance" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-guildGold/10 hover:text-guildGoldBright">Комбо Ascendance</a>
-        <a href="#how-it-works" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-guildGold/10 hover:text-guildGoldBright">Как работаем</a>
-        <a href="#order" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-guildGold/10 hover:text-guildGoldBright">Оставить заявку</a>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-obsidianSoft/98 border-b border-guildGold/20 backdrop-blur-xl">
+      <div class="px-4 pt-3 pb-5 space-y-1.5">
+        <div class="flex items-center gap-2 px-3 py-2 mb-2 rounded-lg bg-slateCard/80 border border-guildGold/15 text-xs">
+          <span data-msk-dot class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span data-msk-status-short class="text-parchment font-medium">В работе (МСК)</span>
+          <span data-msk-clock class="text-ash font-mono ml-auto">--:-- МСК</span>
+        </div>
+        <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-parchment hover:bg-guildGold/10 hover:text-guildGoldBright">Услуги</a>
+        <a href="#ascendance" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-parchment hover:bg-guildGold/10 hover:text-guildGoldBright">Комбо DLC</a>
+        <a href="#how-it-works" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-parchment hover:bg-guildGold/10 hover:text-guildGoldBright">Как работаем</a>
+        <a href="#payment" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-parchment hover:bg-guildGold/10 hover:text-guildGoldBright">Оплата</a>
+        <a href="#order" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-parchment hover:bg-guildGold/10 hover:text-guildGoldBright">Заявка</a>
         <a href="#" data-tg-link class="mt-3 flex items-center justify-center gap-2 w-full px-4 py-3 rounded-lg btn-gold text-sm">
           Написать в Telegram
         </a>
@@ -376,43 +369,43 @@
     </div>
   </header>
 
-  <!-- ==================== HERO SECTION ==================== -->
+  <!-- ==================== 2. HERO SECTION ==================== -->
   <section id="top" class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24">
-    <!-- Atmospheric Gradient Backdrop -->
+    <!-- Atmospheric Volcanic Backdrop -->
     <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
       <div class="absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full bg-guildGold/10 blur-[130px]"></div>
       <div class="absolute top-1/3 -right-24 w-[460px] h-[460px] rounded-full bg-archCrimson/10 blur-[140px]"></div>
-      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-obsidian/40 to-obsidian"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-obsidian/45 to-obsidian"></div>
     </div>
 
-    <!-- Interactive Canvas Particle Layer (Embers & Dust) -->
+    <!-- Animated Canvas Embers & Dust -->
     <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-80" aria-hidden="true"></canvas>
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <!-- Left Typography Column -->
+        <!-- Left Content Column -->
         <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slateCard/90 border border-guildGold/30 text-xs font-semibold tracking-[0.16em] text-guildGoldBright uppercase">
-            <span class="w-2 h-2 rounded-full bg-guildGoldBright animate-pulse"></span>
-            MONSTER HUNTER WILDS • PC (STEAM)
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slateCard/90 border border-guildGold/30 text-[11px] sm:text-xs font-semibold tracking-[0.16em] text-guildGoldBright uppercase">
+            <span class="w-2 h-2 rounded-full bg-guildGoldBright"></span>
+            PC • ЛЮБОЙ ИГРОВОЙ СЕРВИС • РУЧНОЙ БУСТ
           </div>
 
-          <div class="space-y-2">
-            <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-[0.06em] leading-[1.02] text-white">
+          <div class="space-y-2.5">
+            <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-[0.06em] leading-[1.02] text-parchment">
               GUILD <span class="text-transparent bg-clip-text bg-gradient-to-r from-guildGoldBright via-guildGold to-amber-200">ELITE</span>
             </h1>
-            <p class="font-serif italic text-xl sm:text-2xl text-guildGold/90 tracking-wide">
-              Буст аккаунтов Monster Hunter Wilds на ПК
+            <p class="font-serif italic text-2xl sm:text-3xl text-guildGoldBright/95 tracking-wide">
+              Буст и фарм в Monster Hunter Wilds на ПК
             </p>
           </div>
 
-          <p class="text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl">
-            Ручной буст командой из 1-2 человек по мере загруженности. Прохождение сюжета 1-100 HR, фарм закалённых и архизакалённых монстров, Гогмазиос и полная подготовка аккаунта к DLC Ascendance. Без передачи аккаунта посторонним и массовым фермам.
+          <p class="text-base sm:text-lg text-ash leading-relaxed max-w-2xl">
+            Ручной буст командой из 1-2 человек по мере загруженности. Доступ к вашему профилю MH Wilds имеет только владелец сайта - второй участник подключается в пати со своего аккаунта как саппорт-бустер урона.
           </p>
 
           <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
-            <a href="#services" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl btn-gold text-sm sm:text-base tracking-wide">
-              Выбрать контракт
+            <a href="#order" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl btn-gold text-sm sm:text-base tracking-wide">
+              Оформить заявку
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
@@ -426,35 +419,33 @@
           </div>
         </div>
 
-        <!-- Right Visual Hunter Rank 100+ Guild Showcase Card -->
+        <!-- Right Visual Guild Crest Showcase Card -->
         <div class="lg:col-span-5">
-          <div id="hero-tilt-card" class="tilt-card relative rounded-2xl p-6 sm:p-7 bg-gradient-to-br from-slateCard/95 via-slateDark/95 to-obsidian border border-guildGold/30 shadow-2xl corner-brackets text-guildGold">
-            <!-- Top Row -->
-            <div class="flex items-center justify-between pb-5 border-b border-guildGold/15">
+          <div class="relative rounded-2xl p-6 sm:p-7 bg-gradient-to-br from-slateCard/95 via-obsidianSoft/95 to-obsidian border border-guildGold/30 shadow-2xl corner-brackets text-guildGold">
+            <div class="flex items-center justify-between pb-4 border-b border-guildGold/15">
               <div>
-                <div class="text-[11px] font-semibold tracking-[0.2em] text-guildGold/80 uppercase">Формат исполнения</div>
-                <div class="font-display text-xl tracking-wider text-white uppercase mt-0.5">Команда 1-2 игрока</div>
+                <div class="text-[11px] font-semibold tracking-[0.2em] text-guildGold/80 uppercase">Статус Гильдии</div>
+                <div class="font-display text-xl tracking-wider text-parchment uppercase mt-0.5">Ручное исполнение</div>
               </div>
               <div class="px-3 py-1 rounded-md bg-guildGold/15 border border-guildGold/35 text-xs font-bold tracking-widest text-guildGoldBright uppercase">
-                PC / STEAM
+                ONLY PC
               </div>
             </div>
 
-            <!-- Center Ornate Guild Emblem -->
+            <!-- Ornate Hunter's Guild Crest SVG -->
             <div class="my-6 flex items-center justify-center relative">
               <div class="absolute w-40 h-40 rounded-full bg-guildGold/10 blur-2xl"></div>
               <svg class="w-36 h-36 sm:w-40 sm:h-40 relative z-10 drop-shadow-[0_0_24px_rgba(216,174,94,0.3)]" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="80" cy="80" r="72" stroke="rgba(216,174,94,0.22)" stroke-width="1" stroke-dasharray="4 6"/>
                 <circle cx="80" cy="80" r="60" stroke="rgba(216,174,94,0.45)" stroke-width="1.5"/>
-                <polygon points="80,14 134,42 134,96 80,146 26,96 26,42" fill="rgba(16,20,26,0.9)" stroke="#D8AE5E" stroke-width="2"/>
-                <polygon points="80,24 124,47 124,92 80,134 36,92 36,47" fill="none" stroke="rgba(240,201,120,0.35)" stroke-width="1"/>
-                <!-- Crossed Blades / Compass Star -->
-                <path d="M80 34L89 69L122 80L89 91L80 126L71 91L38 80L71 69L80 34Z" fill="url(#goldGrad)"/>
-                <circle cx="80" cy="80" r="14" fill="#080A0D" stroke="#F0C978" stroke-width="2"/>
-                <text x="80" y="84" text-anchor="middle" fill="#F0C978" font-family="Oswald, sans-serif" font-size="11" font-weight="700" letter-spacing="1">100+</text>
+                <polygon points="80,14 134,42 134,96 80,146 26,96 26,42" fill="rgba(13,17,23,0.92)" stroke="#D8AE5E" stroke-width="2"/>
+                <polygon points="80,24 124,47 124,92 80,134 36,92 36,47" fill="none" stroke="rgba(242,210,139,0.35)" stroke-width="1"/>
+                <path d="M80 34L89 69L122 80L89 91L80 126L71 91L38 80L71 69L80 34Z" fill="url(#goldGradHero)"/>
+                <circle cx="80" cy="80" r="14" fill="#07090C" stroke="#F2D28B" stroke-width="2"/>
+                <text x="80" y="84" text-anchor="middle" fill="#F2D28B" font-family="Oswald, sans-serif" font-size="11" font-weight="700" letter-spacing="1">HR100</text>
                 <defs>
-                  <linearGradient id="goldGrad" x1="38" y1="34" x2="122" y2="126" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#F0C978"/>
+                  <linearGradient id="goldGradHero" x1="38" y1="34" x2="122" y2="126" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#F2D28B"/>
                     <stop offset="0.5" stop-color="#D8AE5E"/>
                     <stop offset="1" stop-color="#8C6422"/>
                   </linearGradient>
@@ -462,66 +453,45 @@
               </svg>
             </div>
 
-            <!-- Bottom Specs -->
             <div class="grid grid-cols-2 gap-3 pt-4 border-t border-guildGold/15 text-xs">
-              <div class="p-3 rounded-xl bg-obsidian/70 border border-white/5">
-                <div class="text-gray-400">Исполнение</div>
-                <div class="text-gray-100 font-semibold mt-0.5">Ручная игра (Pilot)</div>
+              <div class="p-3 rounded-xl bg-obsidian/75 border border-white/5">
+                <div class="text-ash">Доступ к профилю</div>
+                <div class="text-parchment font-semibold mt-0.5">Только владелец</div>
               </div>
-              <div class="p-3 rounded-xl bg-obsidian/70 border border-white/5">
-                <div class="text-gray-400">Вход в Steam</div>
-                <div class="text-gray-100 font-semibold mt-0.5">QR-код / пароль</div>
+              <div class="p-3 rounded-xl bg-obsidian/75 border border-white/5">
+                <div class="text-ash">Второй игрок</div>
+                <div class="text-parchment font-semibold mt-0.5">Саппорт в пати</div>
               </div>
-              <div class="p-3 rounded-xl bg-obsidian/70 border border-white/5">
-                <div class="text-gray-400">Оружие профиля</div>
-                <div class="text-gray-100 font-semibold mt-0.5">На ваш выбор</div>
+              <div class="p-3 rounded-xl bg-obsidian/75 border border-white/5">
+                <div class="text-ash">ПК-лаунчер</div>
+                <div class="text-parchment font-semibold mt-0.5">Любой сервис</div>
               </div>
-              <div class="p-3 rounded-xl bg-obsidian/70 border border-white/5">
-                <div class="text-gray-400">Отчёты в чат</div>
-                <div class="text-gray-100 font-semibold mt-0.5">Скриншоты этапов</div>
+              <div class="p-3 rounded-xl bg-obsidian/75 border border-white/5">
+                <div class="text-ash">Оружие профиля</div>
+                <div class="text-parchment font-semibold mt-0.5">На ваш выбор</div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 3-Metric Highlights Strip -->
-      <div class="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-4 reveal">
-        <div class="flex items-center gap-4 p-4 sm:p-5 rounded-xl bg-slateDark/80 border border-guildGold/15">
-          <div class="w-11 h-11 rounded-lg bg-guildGold/10 border border-guildGold/30 flex items-center justify-center text-guildGoldBright shrink-0">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-          </div>
-          <div>
-            <div class="font-semibold text-white text-sm sm:text-base">Команда 1-2 игрока (ручная игра)</div>
-            <div class="text-xs sm:text-sm text-gray-400">Работаем по мере загруженности</div>
-          </div>
+      <!-- 4 Key Specs Bar -->
+      <div class="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 reveal">
+        <div class="p-4 sm:p-5 rounded-xl bg-obsidianSoft/85 border border-guildGold/18">
+          <div class="text-[11px] font-bold tracking-[0.16em] text-guildGold uppercase">Платформа</div>
+          <div class="font-semibold text-parchment text-sm sm:text-base mt-1">Только PC (любой лаунчер)</div>
         </div>
-
-        <div class="flex items-center gap-4 p-4 sm:p-5 rounded-xl bg-slateDark/80 border border-guildGold/15">
-          <div class="w-11 h-11 rounded-lg bg-guildGold/10 border border-guildGold/30 flex items-center justify-center text-guildGoldBright shrink-0">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
-            </svg>
-          </div>
-          <div>
-            <div class="font-semibold text-white text-sm sm:text-base">Вход по QR-коду или логин/пароль</div>
-            <div class="text-xs sm:text-sm text-gray-400">Удобный формат доступа в Steam</div>
-          </div>
+        <div class="p-4 sm:p-5 rounded-xl bg-obsidianSoft/85 border border-guildGold/18">
+          <div class="text-[11px] font-bold tracking-[0.16em] text-guildGold uppercase">Команда</div>
+          <div class="font-semibold text-parchment text-sm sm:text-base mt-1">1-2 человека (ручной буст)</div>
         </div>
-
-        <div class="flex items-center gap-4 p-4 sm:p-5 rounded-xl bg-slateDark/80 border border-guildGold/15">
-          <div class="w-11 h-11 rounded-lg bg-guildGold/10 border border-guildGold/30 flex items-center justify-center text-guildGoldBright shrink-0">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </div>
-          <div>
-            <div class="font-semibold text-white text-sm sm:text-base">Выбор оружия под статистику профиля</div>
-            <div class="text-xs sm:text-sm text-gray-400">Охоты идут на указанном вами классе</div>
-          </div>
+        <div class="p-4 sm:p-5 rounded-xl bg-obsidianSoft/85 border border-guildGold/18">
+          <div class="text-[11px] font-bold tracking-[0.16em] text-guildGold uppercase">Доступ</div>
+          <div class="font-semibold text-parchment text-sm sm:text-base mt-1">Только у владельца сайта</div>
+        </div>
+        <div class="p-4 sm:p-5 rounded-xl bg-obsidianSoft/85 border border-guildGold/18">
+          <div class="text-[11px] font-bold tracking-[0.16em] text-guildGold uppercase">Оплата</div>
+          <div class="font-semibold text-parchment text-sm sm:text-base mt-1">Playerok или напрямую (ЮMoney)</div>
         </div>
       </div>
     </div>
@@ -531,63 +501,55 @@
     <div class="guild-divider"></div>
   </div>
 
-  <!-- ==================== SERVICES SECTION ==================== -->
+  <!-- ==================== 3. SERVICES / CONTRACTS BOARD ==================== -->
   <section id="services" class="py-16 sm:py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Section Header -->
       <div class="max-w-2xl mb-12 reveal">
-        <div class="text-xs font-bold tracking-[0.22em] text-guildGold uppercase mb-2">Каталог услуг · PC (Steam)</div>
-        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-wider text-white">
-          Контракты Гильдии
+        <div class="text-xs font-bold tracking-[0.22em] text-guildGold uppercase mb-2">Услуги • PC</div>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-wider text-parchment">
+          Доска контрактов
         </h2>
-        <p class="mt-3 text-gray-400 text-sm sm:text-base">
-          Выберите нужный формат - все заказы выполняем вручную командой из 1-2 человек с вашего аккаунта. Перед стартом согласуем сроки, оружие и стоимость в Telegram.
+        <p class="mt-3 text-ash text-sm sm:text-base">
+          Выберите нужную услугу - все детали, сроки и стоимость согласуем в Telegram перед стартом.
         </p>
       </div>
 
-      <!-- 3-Column Top Grid -->
+      <!-- 3 Service Cards -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- CARD 1: 1-100 HR (Gold Accent) -->
+        <!-- Card 1: 1-100 HR (Gold) -->
         <article class="guild-card card-gold rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal">
           <div>
             <div class="flex items-center justify-between gap-2 mb-5">
-              <span class="px-3 py-1 rounded-md bg-guildGold/15 border border-guildGold/40 text-[11px] font-bold tracking-[0.16em] text-guildGoldBright uppercase">
-                ХИТ · 1-100 HR
+              <span class="px-3 py-1 rounded-md bg-guildGold/15 border border-guildGold/40 text-[11px] font-bold tracking-[0.14em] text-guildGoldBright uppercase">
+                Сюжет + Эндгейм
               </span>
-              <span class="text-xs font-medium text-gray-400">PC / Steam</span>
+              <span class="text-xs font-medium text-ash">PC</span>
             </div>
 
-            <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-white">
+            <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-parchment">
               Буст аккаунта 1-100 HR
             </h3>
-            <p class="text-sm text-guildGold/90 font-medium mt-1">
-              Сюжет + выход в эндгейм под ключ
-            </p>
 
-            <ul class="mt-6 space-y-3 text-sm text-gray-300">
+            <ul class="mt-5 space-y-3 text-sm text-ash">
               <li class="flex items-start gap-2.5">
                 <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-guildGoldBright shrink-0"></span>
-                <span>Полное прохождение базовой сюжетной кампании (если новый персонаж)</span>
+                <span>Прохождение базовой сюжетной кампании (если новый персонаж) и прокачка до 100-го ранга охотника (доступ ко всем монстрам, Гогмазиосу и прокачке артианского оружия).</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-guildGoldBright shrink-0"></span>
-                <span>Прокачка до 100 Ранга охотника (доступ к Гогмазиосу и прокачке артианского оружия)</span>
+                <span>Фарм базовых материалов и сборка рабочих билдов для быстрого прохождения (обычно Charge Blade или SnS).</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-guildGoldBright shrink-0"></span>
-                <span>Фарм базовых материалов и рабочие сеты для быстрого прохождения (обычно Charge Blade или SnS)</span>
+                <span>+1 полноценный билд под ключ на любое оружие на ваш выбор (сохраняется в наборе снаряжения).</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-guildGoldBright shrink-0"></span>
-                <span>+1 готовый билд под ключ на любое оружие на ваш выбор (сохраню в наборе снаряжения)</span>
+                <span>Выбор оружия для статистики профиля.</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-guildGoldBright shrink-0"></span>
-                <span>Выбор оружия для статистики профиля (по желанию)</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-guildGoldBright shrink-0"></span>
-                <span>Побочные дополнительные задания не затрагиваются</span>
+                <span>Без выполнения других дополнительных заданий.</span>
               </li>
             </ul>
           </div>
@@ -597,62 +559,52 @@
               <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              Срок: ~20-40 часов геймплея
+              ~20-40 ч. геймплея
             </div>
             <button type="button" data-select-service="Буст аккаунта 1-100 HR" class="w-full py-3 px-4 rounded-xl btn-gold text-sm tracking-wide cursor-pointer">
-              Выбрать контракт
+              Выбрать
             </button>
           </div>
         </article>
 
-        <!-- CARD 2: Tempered Monsters x10 (Tempered Violet Accent) -->
+        <!-- Card 2: Tempered x10 (Tempered Violet) -->
         <article class="guild-card card-tempered rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal">
           <div>
             <div class="flex items-center justify-between gap-2 mb-5">
-              <span class="px-3 py-1 rounded-md bg-tempered/15 border border-tempered/45 text-[11px] font-bold tracking-[0.16em] text-purple-300 uppercase">
-                ЗАКАЛЁННЫЕ ×10
+              <span class="px-3 py-1 rounded-md bg-tempered/15 border border-tempered/45 text-[11px] font-bold tracking-[0.14em] text-purple-300 uppercase">
+                Закалённые • x10
               </span>
-              <span class="text-xs font-medium text-gray-400">PC / Steam</span>
+              <span class="text-xs font-medium text-ash">PC</span>
             </div>
 
-            <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-white">
-              Фарм закалённого монстра ×10
+            <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-parchment">
+              Фарм закалённого монстра x10
             </h3>
-            <p class="text-sm text-purple-300 font-medium mt-1">
-              10 успешных охот на любого закалённого монстра
-            </p>
 
-            <!-- 4 Stylized Tempered Monster SVG Icon Tiles -->
+            <!-- Tempered Monster SVG Tiles -->
             <div class="grid grid-cols-4 gap-2.5 mt-5">
-              <!-- Arkveld Tribal SVG -->
-              <div class="monster-tile-tempered rounded-lg p-2 flex flex-col items-center justify-center" title="Арквельд">
-                <svg class="w-9 h-9" viewBox="0 0 48 48" fill="none">
-                  <path d="M8 14L18 10L24 16L30 10L40 14L36 28L24 38L12 28L8 14Z" stroke="#E2E8F0" stroke-width="2" fill="rgba(157,92,255,0.18)"/>
-                  <path d="M16 20L24 26L32 20M14 32L24 36L34 32" stroke="#C4B5FD" stroke-width="2"/>
+              <div class="monster-tile-tempered rounded-lg p-2 flex items-center justify-center" title="Арквельд">
+                <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none">
+                  <path d="M8 14L18 10L24 16L30 10L40 14L36 28L24 38L12 28L8 14Z" stroke="#E2E8F0" stroke-width="2" fill="rgba(155,93,229,0.2)"/>
+                  <path d="M16 20L24 26L32 20" stroke="#C4B5FD" stroke-width="2"/>
                   <circle cx="20" cy="19" r="1.8" fill="#A855F7"/>
                   <circle cx="28" cy="19" r="1.8" fill="#A855F7"/>
                 </svg>
               </div>
-              <!-- Rey Dau Tribal SVG -->
-              <div class="monster-tile-tempered rounded-lg p-2 flex flex-col items-center justify-center" title="Рей Дау">
-                <svg class="w-9 h-9" viewBox="0 0 48 48" fill="none">
+              <div class="monster-tile-tempered rounded-lg p-2 flex items-center justify-center" title="Рей Дау">
+                <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none">
                   <path d="M6 12L18 18L24 8L30 18L42 12L34 30L24 40L14 30L6 12Z" stroke="#FDE047" stroke-width="2" fill="rgba(250,204,21,0.14)"/>
                   <path d="M24 14V34M16 24L24 28L32 24" stroke="#EAB308" stroke-width="2"/>
-                  <circle cx="20" cy="21" r="1.5" fill="#EF4444"/>
-                  <circle cx="28" cy="21" r="1.5" fill="#EF4444"/>
                 </svg>
               </div>
-              <!-- Gore Magala Tribal SVG -->
-              <div class="monster-tile-tempered rounded-lg p-2 flex flex-col items-center justify-center" title="Гор Магала">
-                <svg class="w-9 h-9" viewBox="0 0 48 48" fill="none">
+              <div class="monster-tile-tempered rounded-lg p-2 flex items-center justify-center" title="Гор Магала">
+                <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none">
                   <path d="M10 10L20 18L24 12L28 18L38 10L40 28L24 40L8 28L10 10Z" stroke="#C084FC" stroke-width="2" fill="rgba(88,28,135,0.35)"/>
                   <path d="M14 22L24 30L34 22" stroke="#E9D5FF" stroke-width="2"/>
-                  <path d="M18 15L22 19M30 15L26 19" stroke="#F472B6" stroke-width="2"/>
                 </svg>
               </div>
-              <!-- Nu Udra Tribal SVG -->
-              <div class="monster-tile-tempered rounded-lg p-2 flex flex-col items-center justify-center" title="Ну Удра">
-                <svg class="w-9 h-9" viewBox="0 0 48 48" fill="none">
+              <div class="monster-tile-tempered rounded-lg p-2 flex items-center justify-center" title="Ну Удра">
+                <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none">
                   <path d="M14 14C14 10 34 10 34 14C34 24 38 30 38 36C32 36 28 30 24 38C20 30 16 36 10 36C10 30 14 24 14 14Z" stroke="#FB923C" stroke-width="2" fill="rgba(234,88,12,0.18)"/>
                   <circle cx="20" cy="20" r="2" fill="#FACC15"/>
                   <circle cx="28" cy="20" r="2" fill="#FACC15"/>
@@ -660,204 +612,199 @@
               </div>
             </div>
 
-            <ul class="mt-6 space-y-3 text-sm text-gray-300">
+            <ul class="mt-5 space-y-3 text-sm text-ash">
               <li class="flex items-start gap-2.5">
                 <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tempered shrink-0"></span>
-                <span>Любой закалённый монстр на выбор (Гор Магала, Рей Дау, Арквельд, Ну Удра и др.)</span>
+                <span>10 успешных охот на любого выбранного вами закалённого монстра.</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tempered shrink-0"></span>
-                <span>10 успешных охот под ключ</span>
+                <span>Выбор оружия для статистики профиля (по желанию).</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tempered shrink-0"></span>
-                <span>Фарм деталей артианского оружия, самоцветов, материалов и HR</span>
+                <span>Побочные задания не затрагиваются, расходники расходуются бережно.</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tempered shrink-0"></span>
-                <span>Выбор оружия для статистики профиля</span>
+                <span>Нужен открытый доступ (HR) к выбранному монстру.</span>
               </li>
             </ul>
           </div>
 
           <div class="mt-7 pt-5 border-t border-white/10 space-y-4">
-            <div class="text-xs text-purple-200/90 bg-tempered/10 border border-tempered/30 rounded-lg px-3 py-2">
-              Требуется открытый доступ к выбранному монстру
+            <div class="text-xs font-medium text-purple-200/90 bg-tempered/10 border border-tempered/30 rounded-lg px-3 py-2">
+              10 охот под ключ
             </div>
-            <button type="button" data-select-service="Фарм закалённого монстра ×10" class="w-full py-3 px-4 rounded-xl bg-tempered/20 hover:bg-tempered/30 border border-tempered/55 text-purple-100 font-bold text-sm tracking-wide transition-all cursor-pointer">
-              Выбрать контракт
+            <button type="button" data-select-service="Фарм закалённого монстра x10" class="w-full py-3 px-4 rounded-xl bg-tempered/20 hover:bg-tempered/30 border border-tempered/55 text-purple-100 font-bold text-sm tracking-wide transition-all cursor-pointer">
+              Выбрать
             </button>
           </div>
         </article>
 
-        <!-- CARD 3: Arch-Tempered (Crimson Accent) -->
+        <!-- Card 3: Arch-Tempered (Crimson) -->
         <article class="guild-card card-crimson rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal">
           <div>
             <div class="flex items-center justify-between gap-2 mb-5">
-              <span class="px-3 py-1 rounded-md bg-archCrimson/15 border border-archCrimson/50 text-[11px] font-bold tracking-[0.16em] text-red-300 uppercase">
-                АРХИЗАКАЛЁННЫЕ (γ)
+              <span class="px-3 py-1 rounded-md bg-archCrimson/15 border border-archCrimson/50 text-[11px] font-bold tracking-[0.14em] text-red-300 uppercase">
+                Архизакалённые • γ-сеты
               </span>
-              <span class="text-xs font-medium text-gray-400">PC / Steam</span>
+              <span class="text-xs font-medium text-ash">PC</span>
             </div>
 
-            <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-white">
+            <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-parchment">
               Фарм архизакалённых монстров
             </h3>
-            <p class="text-sm text-red-300 font-medium mt-1">
-              Охота на γ-билеты и редкие материалы
-            </p>
 
-            <!-- 4 Stylized Arch-Tempered Monster SVG Icon Tiles -->
+            <!-- Arch-Tempered Monster SVG Tiles -->
             <div class="grid grid-cols-4 gap-2.5 mt-5">
-              <!-- AT Arkveld -->
               <div class="monster-tile-crimson rounded-lg p-2 flex items-center justify-center" title="Архизакалённый Арквельд">
-                <svg class="w-9 h-9" viewBox="0 0 48 48" fill="none">
-                  <path d="M8 14L18 10L24 16L30 10L40 14L36 28L24 38L12 28L8 14Z" stroke="#F8FAFC" stroke-width="2" fill="rgba(229,57,53,0.22)"/>
+                <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none">
+                  <path d="M8 14L18 10L24 16L30 10L40 14L36 28L24 38L12 28L8 14Z" stroke="#F8FAFC" stroke-width="2" fill="rgba(224,62,62,0.22)"/>
                   <path d="M14 22L24 28L34 22" stroke="#FCA5A5" stroke-width="2"/>
-                  <circle cx="20" cy="19" r="1.8" fill="#FF3B30"/>
-                  <circle cx="28" cy="19" r="1.8" fill="#FF3B30"/>
                 </svg>
               </div>
-              <!-- AT Rey Dau -->
               <div class="monster-tile-crimson rounded-lg p-2 flex items-center justify-center" title="Архизакалённый Рей Дау">
-                <svg class="w-9 h-9" viewBox="0 0 48 48" fill="none">
-                  <path d="M6 12L18 18L24 8L30 18L42 12L34 30L24 40L14 30L6 12Z" stroke="#FDE047" stroke-width="2" fill="rgba(229,57,53,0.2)"/>
+                <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none">
+                  <path d="M6 12L18 18L24 8L30 18L42 12L34 30L24 40L14 30L6 12Z" stroke="#FDE047" stroke-width="2" fill="rgba(224,62,62,0.2)"/>
                   <path d="M24 14V34M16 24L24 28L32 24" stroke="#F87171" stroke-width="2"/>
                 </svg>
               </div>
-              <!-- AT Nu Udra -->
               <div class="monster-tile-crimson rounded-lg p-2 flex items-center justify-center" title="Архизакалённый Ну Удра">
-                <svg class="w-9 h-9" viewBox="0 0 48 48" fill="none">
-                  <path d="M14 14C14 10 34 10 34 14C34 24 38 30 38 36C32 36 28 30 24 38C20 30 16 36 10 36C10 30 14 24 14 14Z" stroke="#F87171" stroke-width="2" fill="rgba(229,57,53,0.22)"/>
+                <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none">
+                  <path d="M14 14C14 10 34 10 34 14C34 24 38 30 38 36C32 36 28 30 24 38C20 30 16 36 10 36C10 30 14 24 14 14Z" stroke="#F87171" stroke-width="2" fill="rgba(224,62,62,0.22)"/>
                   <circle cx="20" cy="20" r="2" fill="#FDE047"/>
                   <circle cx="28" cy="20" r="2" fill="#FDE047"/>
                 </svg>
               </div>
-              <!-- AT Jin Dahaad -->
               <div class="monster-tile-crimson rounded-lg p-2 flex items-center justify-center" title="Архизакалённый Джин Дахаад">
-                <svg class="w-9 h-9" viewBox="0 0 48 48" fill="none">
-                  <path d="M10 34L14 14L22 20L28 10L38 18L34 34H10Z" stroke="#93C5FD" stroke-width="2" fill="rgba(229,57,53,0.2)"/>
+                <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none">
+                  <path d="M10 34L14 14L22 20L28 10L38 18L34 34H10Z" stroke="#93C5FD" stroke-width="2" fill="rgba(224,62,62,0.2)"/>
                   <path d="M14 34L24 24L34 34" stroke="#FDE047" stroke-width="2"/>
-                  <path d="M12 38H36" stroke="#BFDBFE" stroke-width="2"/>
                 </svg>
               </div>
             </div>
 
-            <ul class="mt-6 space-y-3 text-sm text-gray-300">
+            <ul class="mt-5 space-y-3 text-sm text-ash">
               <li class="flex items-start gap-2.5">
-                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-archBright shrink-0"></span>
-                <span>Любой архизакалённый монстр на выбор (Арквельд, Рей Дау, Ут Дуна, Ну Удра, Джин Дахаад)</span>
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-archCrimson shrink-0"></span>
+                <span>Любой архизакалённый монстр на выбор (Арквельд, Рей Дау, Ут Дуна, Ну Удра, Джин Дахаад и др.).</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-archBright shrink-0"></span>
-                <span>Фарм билетов для крафта гамма-брони (γ-сетов) и материалов эндгейма</span>
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-archCrimson shrink-0"></span>
+                <span>Фарм билетов на гамма-броню (γ-сеты) и редких материалов.</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-archBright shrink-0"></span>
-                <span>Нужное количество охот согласуем перед стартом</span>
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-archCrimson shrink-0"></span>
+                <span>Выбор оружия для статистики профиля.</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-archBright shrink-0"></span>
-                <span>Выбор оружия для статистики профиля (по желанию)</span>
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-archCrimson shrink-0"></span>
+                <span>Побочные задания не затрагиваются.</span>
               </li>
             </ul>
           </div>
 
           <div class="mt-7 pt-5 border-t border-white/10 space-y-4">
-            <div class="text-xs text-red-200/90 bg-archCrimson/10 border border-archCrimson/30 rounded-lg px-3 py-2">
-              Требуется открытый доступ (нужный HR)
+            <div class="text-xs font-medium text-red-200/90 bg-archCrimson/10 border border-archCrimson/30 rounded-lg px-3 py-2">
+              Любое кол-во охот
             </div>
             <button type="button" data-select-service="Фарм архизакалённых монстров" class="w-full py-3 px-4 rounded-xl bg-archCrimson/20 hover:bg-archCrimson/35 border border-archCrimson/60 text-red-100 font-bold text-sm tracking-wide transition-all cursor-pointer">
-              Выбрать контракт
+              Выбрать
             </button>
           </div>
         </article>
       </div>
 
-      <!-- CARD 4: Full-Width Featured Ascendance Combo -->
-      <div id="ascendance" class="pt-10 scroll-mt-24">
+      <!-- ==================== 4. FLAGSHIP ASCENDANCE COMBO ==================== -->
+      <div id="ascendance" class="pt-10 scroll-mt-24 space-y-5">
         <article class="guild-card card-ascend rounded-2xl p-6 sm:p-8 lg:p-10 relative reveal">
-          <!-- Subtle Stylized SVG Floating Islands Horizon Backdrop -->
-          <defs>
-            <linearGradient id="islandTeal" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.6"/>
-              <stop offset="100%" stop-color="#E5B95C" stop-opacity="0.15"/>
-            </linearGradient>
-          </defs>
-          <!-- Wind Currents -->
-          <path d="M60 220C180 180 300 250 560 150" stroke="#2DD4BF" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.5"/>
-          <path d="M120 120C240 90 360 140 580 70" stroke="#E5B95C" stroke-width="1" opacity="0.4"/>
-          <!-- Main Floating Island -->
-          <path d="M340 160L410 125L495 145L545 170L470 255L420 230L370 245L340 160Z" fill="url(#islandTeal)" stroke="#2DD4BF" stroke-width="1.2"/>
-          <!-- Secondary Floating Island -->
-          <path d="M180 190L235 165L295 182L255 245L210 230L180 190Z" fill="rgba(45,212,191,0.18)" stroke="#E5B95C" stroke-width="1"/>
-          <!-- Small Floating Rock -->
-          <path d="M475 85L515 72L545 92L510 118L475 85Z" fill="rgba(229,185,92,0.18)" stroke="#2DD4BF" stroke-width="1"/>
+          <!-- Stylized SVG Floating Islands Horizon Backdrop -->
+          <svg class="absolute right-0 bottom-0 w-80 sm:w-[460px] h-auto opacity-20 pointer-events-none select-none" viewBox="0 0 600 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="islandTealGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.65"/>
+                <stop offset="100%" stop-color="#D8AE5E" stop-opacity="0.15"/>
+              </linearGradient>
+            </defs>
+            <path d="M50 230C180 185 310 255 570 145" stroke="#2DD4BF" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.55"/>
+            <path d="M120 120C250 90 365 140 585 68" stroke="#D8AE5E" stroke-width="1" opacity="0.45"/>
+            <path d="M340 160L410 125L495 145L545 170L470 255L420 230L370 245L340 160Z" fill="url(#islandTealGrad)" stroke="#2DD4BF" stroke-width="1.2"/>
+            <path d="M180 190L235 165L295 182L255 245L210 230L180 190Z" fill="rgba(45,212,191,0.18)" stroke="#D8AE5E" stroke-width="1"/>
+            <path d="M475 85L515 72L545 92L510 118L475 85Z" fill="rgba(216,174,94,0.18)" stroke="#2DD4BF" stroke-width="1"/>
+          </svg>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div class="lg:col-span-8">
               <div class="flex flex-wrap items-center gap-2.5 mb-4">
-                <span class="px-3 py-1 rounded-md bg-ascendTeal/15 border border-ascendTeal/45 text-[11px] font-bold tracking-[0.16em] text-teal-200 uppercase">
-                  DLC ASCENDANCE • MASTER RANK • PC
-                </span>
-                <span class="px-3 py-1 rounded-md bg-ascendGold/15 border border-ascendGold/40 text-[11px] font-bold tracking-[0.14em] text-guildGoldBright uppercase">
-                  КОМБО-ПАКЕТ
+                <span class="px-3 py-1 rounded-md bg-ascendTeal/15 border border-ascendTeal/45 text-[11px] font-bold tracking-[0.15em] text-teal-200 uppercase">
+                  ФЛАГМАНСКИЙ ПАКЕТ • DLC ASCENDANCE (MASTER RANK)
                 </span>
               </div>
 
-              <h3 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-wide text-white">
+              <h3 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-wide text-parchment">
                 Комбо: Подготовка к дополнению
               </h3>
-              <p class="text-sm sm:text-base text-teal-200/90 font-medium mt-1.5">
-                Полная база аккаунта перед выходом Master Rank
-              </p>
 
-              <!-- 2-Column Crisp Bullets Grid -->
-              <ul class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-sm text-gray-200">
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-ascendTeal shrink-0"></span>
-                  <span>Все обычные крупные монстры x15-20</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-ascendTeal shrink-0"></span>
-                  <span>Закалённые монстры x10</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-ascendTeal shrink-0"></span>
-                  <span>Все архизакалённые монстры x5</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-ascendTeal shrink-0"></span>
-                  <span>Гогмазиос x5</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-ascendGold shrink-0"></span>
-                  <span>Апгрейд брони</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-ascendGold shrink-0"></span>
-                  <span>Выбор оружия для статистики профиля</span>
-                </li>
-              </ul>
+              <!-- 5 Structured Checklist Tiles -->
+              <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="flex items-start gap-3 p-3.5 rounded-xl bg-obsidian/70 border border-ascendTeal/20">
+                  <span class="font-display text-sm font-bold text-ascendTeal shrink-0">01.</span>
+                  <span class="text-sm text-parchment">Все обычные монстры x15-20 каждого</span>
+                </div>
+                <div class="flex items-start gap-3 p-3.5 rounded-xl bg-obsidian/70 border border-ascendTeal/20">
+                  <span class="font-display text-sm font-bold text-ascendTeal shrink-0">02.</span>
+                  <span class="text-sm text-parchment">Закалённые монстры x10</span>
+                </div>
+                <div class="flex items-start gap-3 p-3.5 rounded-xl bg-obsidian/70 border border-ascendTeal/20">
+                  <span class="font-display text-sm font-bold text-ascendTeal shrink-0">03.</span>
+                  <span class="text-sm text-parchment">Все архизакалённые монстры x5 каждого</span>
+                </div>
+                <div class="flex items-start gap-3 p-3.5 rounded-xl bg-obsidian/70 border border-ascendTeal/20">
+                  <span class="font-display text-sm font-bold text-ascendTeal shrink-0">04.</span>
+                  <span class="text-sm text-parchment">Гогмазиос x5</span>
+                </div>
+                <div class="sm:col-span-2 flex items-start gap-3 p-3.5 rounded-xl bg-obsidian/70 border border-guildGold/25">
+                  <span class="font-display text-sm font-bold text-guildGoldBright shrink-0">05.</span>
+                  <span class="text-sm text-parchment">Апгрейд брони (улучшение и трансценденция ключевых сетов)</span>
+                </div>
+              </div>
             </div>
 
-            <!-- Right Time & CTA Box -->
-            <div class="lg:col-span-4 flex flex-col justify-between gap-5 p-5 rounded-xl bg-obsidian/75 border border-ascendTeal/25 backdrop-blur-md">
-              <div class="space-y-2">
+            <!-- Timing & CTA Box -->
+            <div class="lg:col-span-4 flex flex-col justify-between gap-5 p-5 rounded-xl bg-obsidian/80 border border-ascendTeal/25 backdrop-blur-md">
+              <div class="space-y-2.5">
                 <div class="flex items-center gap-2 text-xs font-bold tracking-wider uppercase text-ascendTeal">
                   <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
-                  Сроки выполнения
+                  Примерное время
                 </div>
-                <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
-                  Ориентировочно <strong class="text-white">2-3 недели (50-85 ч чистого геймплея)</strong>. Точные сроки зависят от рабочих часов, очереди других заказов и внешних факторов (обновления, техработы).
+                <p class="text-xs sm:text-sm text-ash leading-relaxed">
+                  Примерное время: <strong class="text-parchment">50-85 часов геймплея</strong> (ориентировочно 2-3 недели). Точные сроки зависят от рабочих часов, других заказов, текущего прогресса аккаунта и внешних факторов.
                 </p>
               </div>
-              <button type="button" data-select-service="Комбо: Подготовка к дополнению DLC Ascendance (Master Rank)" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-ascendTeal to-ascendGold text-obsidian font-bold text-sm tracking-wide hover:brightness-110 transition-all cursor-pointer shadow-lg">
-                Заказать комбо
+              <button type="button" data-select-service="Комбо: Подготовка к DLC Ascendance" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-ascendTeal to-guildGold text-obsidian font-bold text-sm tracking-wide hover:brightness-110 transition-all cursor-pointer shadow-lg">
+                Выбрать комбо
               </button>
             </div>
           </div>
         </article>
+
+        <!-- Custom Order Compact Strip -->
+        <div class="guild-card card-gold rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 reveal">
+          <div class="space-y-1">
+            <div class="font-display text-xl font-bold uppercase tracking-wide text-parchment">
+              Индивидуальный заказ
+            </div>
+            <p class="text-sm text-ash">
+              Отдельные боссы, Гогмазиос, Омега Планетес, сборка конкретного билда или добор нужных ресурсов под вашу задачу.
+            </p>
+          </div>
+          <button type="button" data-select-service="Индивидуальный заказ" class="shrink-0 px-6 py-3 rounded-xl btn-outline-gold text-sm font-semibold cursor-pointer">
+            Обсудить задачу
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -866,100 +813,171 @@
     <div class="guild-divider"></div>
   </div>
 
-  <!-- ==================== HOW WE WORK & SCHEDULE SECTION ==================== -->
+  <!-- ==================== 5. HOW WE WORK, TEAM SECURITY & SCHEDULE ==================== -->
   <section id="how-it-works" class="py-16 sm:py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
         <div>
-          <div class="text-xs font-bold tracking-[0.22em] text-guildGold uppercase mb-2">Условия и доступ</div>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wider text-white">
-            Как проходит буст и график
+          <div class="text-xs font-bold tracking-[0.22em] text-guildGold uppercase mb-2">Условия и график</div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wider text-parchment">
+            Как проходит работа и доступ
           </h2>
         </div>
 
         <!-- Live MSK Clock & Status Pill -->
-        <div id="msk-status-pill" class="inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-slateCard border border-guildGold/25 self-start md:self-auto">
+        <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-slateCard border border-guildGold/25 self-start md:self-auto">
           <span data-msk-dot class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
           <div class="text-xs sm:text-sm">
-            <span id="msk-status-text" class="font-semibold text-white">Проверяю время...</span>
-            <span data-msk-clock class="ml-2 text-gray-400 font-mono">--:-- МСК</span>
+            <span data-msk-status-short class="font-semibold text-parchment">В работе (МСК)</span>
+            <span data-msk-clock class="ml-2 text-ash font-mono">--:-- МСК</span>
           </div>
         </div>
       </div>
 
-      <!-- Clean 2-Column Structured Layout -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 reveal">
-        <!-- Left Column: Team & Steam Access -->
-        <div class="guild-card card-gold rounded-2xl p-6 sm:p-8 space-y-5">
-          <div class="flex items-center gap-3 pb-4 border-b border-white/10">
-            <div class="w-10 h-10 rounded-lg bg-guildGold/15 border border-guildGold/35 flex items-center justify-center text-guildGoldBright">
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-              </svg>
-            </div>
-            <h3 class="font-display text-2xl font-semibold uppercase tracking-wide text-white">
-              Команда и передача Steam
-            </h3>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 reveal">
+        <!-- Card 1: Team & Strict Access -->
+        <div class="guild-card card-gold rounded-2xl p-6 sm:p-7 space-y-4">
+          <div class="w-10 h-10 rounded-lg bg-guildGold/15 border border-guildGold/35 flex items-center justify-center text-guildGoldBright">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
           </div>
-
-          <ul class="space-y-3.5 text-sm sm:text-base text-gray-300 leading-relaxed">
-            <li class="flex items-start gap-3">
-              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-guildGoldBright shrink-0"></span>
-              <span><strong class="text-white">Ручной буст командой из 1-2 человек</strong> по мере загруженности.</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-guildGoldBright shrink-0"></span>
-              <span>Аккаунт используется строго в Monster Hunter Wilds и только под ваш заказ.</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-guildGoldBright shrink-0"></span>
-              <span><strong class="text-white">Вход по QR-коду Steam</strong> (быстро, без передачи пароля) или <strong class="text-white">логин/пароль</strong> (можно поставить временный пароль на время заказа, а потом вернуть свой).</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="mt-2 w-1.5 h-1.5 rounded-full bg-guildGoldBright shrink-0"></span>
-              <span>По ходу работы скидываем отчёты о прогрессе в Telegram.</span>
-            </li>
-          </ul>
+          <h3 class="font-display text-xl font-semibold uppercase tracking-wide text-parchment">
+            Команда 1-2 человека и доступ
+          </h3>
+          <p class="text-sm text-ash leading-relaxed">
+            Ручной буст выполняется командой из 1-2 человек в зависимости от загруженности. Доступ к вашему профилю Monster Hunter Wilds имеет <strong class="text-parchment">исключительно владелец сайта</strong> - профиль используется строго в игре по вашему заказу. Второй участник команды работает как саппорт и подключается в пати со своего аккаунта в роли бустера урона, чтобы ускорять тяжёлые охоты.
+          </p>
         </div>
 
-        <!-- Right Column: Working Hours (MSK) -->
-        <div class="guild-card card-gold rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
-          <div>
-            <div class="flex items-center gap-3 pb-4 border-b border-white/10">
-              <div class="w-10 h-10 rounded-lg bg-guildGold/15 border border-guildGold/35 flex items-center justify-center text-guildGoldBright">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <h3 class="font-display text-2xl font-semibold uppercase tracking-wide text-white">
-                Рабочие часы (МСК)
-              </h3>
-            </div>
+        <!-- Card 2: Any PC Launcher & Login -->
+        <div class="guild-card card-gold rounded-2xl p-6 sm:p-7 space-y-4">
+          <div class="w-10 h-10 rounded-lg bg-guildGold/15 border border-guildGold/35 flex items-center justify-center text-guildGoldBright">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-semibold uppercase tracking-wide text-parchment">
+            Любой ПК-сервис и вход
+          </h3>
+          <p class="text-sm text-ash leading-relaxed">
+            Работаем только на PC, без привязки к одному магазину - если у вас игра на конкретном ПК-сервисе, скачаем нужный лаунчер под ваш заказ. Передача доступа в удобном формате: временный логин/пароль (рекомендуем сменить пароль до старта и вернуть свой после завершения) или вход по QR-коду / коду подтверждения.
+          </p>
+        </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
-              <div class="p-4 rounded-xl bg-obsidian/80 border border-white/10">
-                <div class="text-xs text-gray-400 uppercase tracking-wider">Будни</div>
-                <div class="font-display text-xl text-white mt-1">Пн-Пт</div>
-                <div class="text-guildGoldBright font-semibold mt-0.5">18:00 - 22:00 МСК</div>
+        <!-- Card 3: Schedule & Telegram -->
+        <div class="guild-card card-gold rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="w-10 h-10 rounded-lg bg-guildGold/15 border border-guildGold/35 flex items-center justify-center text-guildGoldBright">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-semibold uppercase tracking-wide text-parchment">
+              График и связь в Telegram
+            </h3>
+            <div class="grid grid-cols-2 gap-3 text-sm">
+              <div class="p-3 rounded-xl bg-obsidian/80 border border-white/10">
+                <div class="text-xs text-ash">Пн-Пт</div>
+                <div class="font-semibold text-guildGoldBright mt-0.5">18:00 - 22:00</div>
               </div>
-              <div class="p-4 rounded-xl bg-obsidian/80 border border-white/10">
-                <div class="text-xs text-gray-400 uppercase tracking-wider">Выходные</div>
-                <div class="font-display text-xl text-white mt-1">Сб-Вс</div>
-                <div class="text-guildGoldBright font-semibold mt-0.5">11:00 - 23:00 МСК</div>
+              <div class="p-3 rounded-xl bg-obsidian/80 border border-white/10">
+                <div class="text-xs text-ash">Сб-Вс</div>
+                <div class="font-semibold text-guildGoldBright mt-0.5">11:00 - 23:00</div>
               </div>
             </div>
+            <p class="text-sm text-ash leading-relaxed">
+              <strong class="text-parchment">Связь в Telegram:</strong> отвечаю в течение рабочего дня (МСК).
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-500/10 border border-guildGold/30 text-xs text-amber-100/90 leading-relaxed">
+            Во время рабочих часов буста просим не заходить в игру, чтобы не прерывать сессию.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            <p class="mt-4 text-sm text-gray-300 leading-relaxed">
-              В Telegram на связи <strong class="text-emerald-400">24/7</strong> для обсуждения деталей и бронирования слота.
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="guild-divider"></div>
+  </div>
+
+  <!-- ==================== 6. PAYMENT SECTION ==================== -->
+  <section id="payment" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10 reveal">
+        <div class="text-xs font-bold tracking-[0.22em] text-guildGold uppercase mb-2">Оплата</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wider text-parchment">
+          Способы оплаты
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-ash">
+          Оплата проходит либо через площадку Playerok, либо напрямую через ЮMoney. Перед оплатой обязательно согласуйте детали и стоимость заказа в Telegram.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch reveal">
+        <!-- Option 1: Playerok -->
+        <div class="lg:col-span-5 guild-card card-gold rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <span class="inline-block px-3 py-1 rounded-md bg-guildGold/15 border border-guildGold/40 text-[11px] font-bold tracking-[0.14em] text-guildGoldBright uppercase">
+              Вариант 1 • Маркетплейс
+            </span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-parchment">
+              Оплата через Playerok
+            </h3>
+            <ul class="space-y-3 text-sm text-ash leading-relaxed pt-2">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-guildGoldBright shrink-0"></span>
+                <span>Сделка проходит через площадку Playerok с защитой покупателя.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-guildGoldBright shrink-0"></span>
+                <span>Удобно, если хотите оформить заказ через маркетплейс и оставить отзыв после выполнения.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-4 border-t border-white/10 space-y-3">
+            <a href="#" data-playerok-link target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-xl btn-gold text-sm sm:text-base">
+              Перейти на Playerok
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+            <p class="text-xs text-ash text-center">
+              Сначала напишите в Telegram, чтобы уточнить наличие слота и итоговую сумму.
+            </p>
+          </div>
+        </div>
+
+        <!-- Option 2: Direct YooMoney -->
+        <div class="lg:col-span-7 guild-card card-gold rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-2">
+            <span class="inline-block px-3 py-1 rounded-md bg-guildGold/15 border border-guildGold/40 text-[11px] font-bold tracking-[0.14em] text-guildGoldBright uppercase">
+              Вариант 2 • Напрямую
+            </span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-parchment">
+              Прямая оплата (ЮMoney)
+            </h3>
+            <p class="text-sm text-ash">
+              Прямой перевод без комиссии площадки после согласования цены и деталей заказа в Telegram.
             </p>
           </div>
 
-          <div class="p-4 rounded-xl bg-amber-500/10 border border-guildGold/35 flex items-start gap-3">
-            <svg class="w-5 h-5 text-guildGoldBright shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-            </svg>
-            <p class="text-xs sm:text-sm text-amber-100/95">
-              Просьба не заходить в игру в рабочие часы буста, чтобы не сбивать текущую сессию.
+          <!-- Responsive Container for Exact YooMoney Iframe -->
+          <div class="w-full overflow-x-auto rounded-xl bg-obsidian/90 border border-guildGold/20 p-3 flex justify-center">
+            <iframe src="https://yoomoney.ru/quickpay/fundraise/widget?billNumber=1MCDH31H7OA.261224&" width="500" height="480" frameborder="0" allowtransparency="true" scrolling="no"></iframe>
+          </div>
+
+          <div class="space-y-3">
+            <a href="#" data-yoomoney-link target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3 px-5 rounded-xl btn-outline-gold text-sm font-semibold">
+              Открыть страницу оплаты ЮMoney
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+            <p class="text-xs text-ash text-center">
+              Перед оплатой обязательно согласуйте детали и стоимость заказа в Telegram.
             </p>
           </div>
         </div>
@@ -971,132 +989,153 @@
     <div class="guild-divider"></div>
   </div>
 
-  <!-- ==================== INTERACTIVE TELEGRAM ORDER BUILDER ==================== -->
+  <!-- ==================== 7. INTERACTIVE ORDER BUILDER ==================== -->
   <section id="order" class="py-16 sm:py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl mb-10 reveal">
-        <div class="text-xs font-bold tracking-[0.22em] text-guildGold uppercase mb-2">Оформление</div>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wider text-white">
-          Оформить заявку в Telegram
+        <div class="text-xs font-bold tracking-[0.22em] text-guildGold uppercase mb-2">Конструктор заявки</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wider text-parchment">
+          Собрать заявку в Telegram
         </h2>
-        <p class="mt-2 text-sm sm:text-base text-gray-400">
-          Соберите параметры заказа - текст сформируется автоматически. Отправьте его в Telegram, чтобы сразу обсудить детали и старт.
+        <p class="mt-2 text-sm sm:text-base text-ash">
+          Укажите параметры заказа - готовое сообщение соберётся автоматически. Отправьте его в Telegram, чтобы обсудить детали и старт.
         </p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start reveal">
-        <!-- Left Controls -->
-        <div class="lg:col-span-7 p-6 sm:p-7 rounded-2xl bg-slateDark/95 border border-guildGold/25 space-y-6">
-          <!-- Service Radio Cards -->
+        <!-- Left Form -->
+        <div class="lg:col-span-7 p-6 sm:p-7 rounded-2xl bg-obsidianSoft/95 border border-guildGold/25 space-y-6">
+          <!-- 1. Service -->
           <div>
-            <label class="block text-xs font-bold tracking-widest text-guildGold uppercase mb-3">1. Выберите услугу</label>
+            <label class="block text-xs font-bold tracking-widest text-guildGold uppercase mb-3">1. Выбор услуги</label>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <input type="radio" name="service" id="srv-1" value="Буст аккаунта 1-100 HR" class="sr-only service-radio" checked />
                 <label for="srv-1" class="block p-3.5 rounded-xl border border-white/10 bg-obsidian/70 cursor-pointer transition-all hover:border-guildGold/40">
-                  <div class="font-semibold text-sm text-white">Буст аккаунта 1-100 HR</div>
-                  <div class="text-xs text-gray-400 mt-0.5">Сюжет + эндгейм + билд</div>
+                  <div class="font-semibold text-sm text-parchment">Буст 1-100 HR</div>
+                  <div class="text-xs text-ash mt-0.5">Сюжет + эндгейм + билд</div>
                 </label>
               </div>
               <div>
-                <input type="radio" name="service" id="srv-2" value="Фарм закалённого монстра ×10" class="sr-only service-radio" />
+                <input type="radio" name="service" id="srv-2" value="Фарм закалённого монстра x10" class="sr-only service-radio" />
                 <label for="srv-2" class="block p-3.5 rounded-xl border border-white/10 bg-obsidian/70 cursor-pointer transition-all hover:border-tempered/50">
-                  <div class="font-semibold text-sm text-white">Закалённый монстр x10</div>
-                  <div class="text-xs text-gray-400 mt-0.5">10 охот на выбор</div>
+                  <div class="font-semibold text-sm text-parchment">Фарм закалённого x10</div>
+                  <div class="text-xs text-ash mt-0.5">10 охот на выбор</div>
                 </label>
               </div>
               <div>
                 <input type="radio" name="service" id="srv-3" value="Фарм архизакалённых монстров" class="sr-only service-radio" />
                 <label for="srv-3" class="block p-3.5 rounded-xl border border-white/10 bg-obsidian/70 cursor-pointer transition-all hover:border-archCrimson/50">
-                  <div class="font-semibold text-sm text-white">Архизакалённые монстры</div>
-                  <div class="text-xs text-gray-400 mt-0.5">Фарм γ-билетов</div>
+                  <div class="font-semibold text-sm text-parchment">Фарм архизакалённых</div>
+                  <div class="text-xs text-ash mt-0.5">Билеты на γ-сеты</div>
                 </label>
               </div>
               <div>
-                <input type="radio" name="service" id="srv-4" value="Комбо: Подготовка к дополнению DLC Ascendance (Master Rank)" class="sr-only service-radio" />
+                <input type="radio" name="service" id="srv-4" value="Комбо: Подготовка к DLC Ascendance" class="sr-only service-radio" />
                 <label for="srv-4" class="block p-3.5 rounded-xl border border-white/10 bg-obsidian/70 cursor-pointer transition-all hover:border-ascendTeal/50">
-                  <div class="font-semibold text-sm text-white">Комбо подготовка к Ascendance</div>
-                  <div class="text-xs text-gray-400 mt-0.5">Полная база к Master Rank</div>
+                  <div class="font-semibold text-sm text-parchment">Комбо: Подготовка к DLC Ascendance</div>
+                  <div class="text-xs text-ash mt-0.5">Полная база к Master Rank</div>
                 </label>
               </div>
               <div class="sm:col-span-2">
                 <input type="radio" name="service" id="srv-5" value="Индивидуальный заказ" class="sr-only service-radio" />
                 <label for="srv-5" class="block p-3.5 rounded-xl border border-white/10 bg-obsidian/70 cursor-pointer transition-all hover:border-guildGold/40">
-                  <div class="font-semibold text-sm text-white">Индивидуальный заказ</div>
-                  <div class="text-xs text-gray-400 mt-0.5">Конкретный босс, билд или своя задача</div>
+                  <div class="font-semibold text-sm text-parchment">Индивидуальный заказ</div>
+                  <div class="text-xs text-ash mt-0.5">Отдельные боссы, билд или добор ресурсов</div>
                 </label>
               </div>
             </div>
           </div>
 
-          <!-- Conditional Monster Input -->
-          <div id="monster-field-wrap" class="hidden">
-            <label for="order-monster" class="block text-xs font-bold tracking-widest text-guildGold uppercase mb-2">
-              Нужный монстр и количество охот
-            </label>
-            <input type="text" id="order-monster" placeholder="Например: Архизакалённый Арквельд, 5 охот" class="w-full px-4 py-3 rounded-xl guild-input text-sm" />
-          </div>
-
-          <!-- HR & Weapon -->
+          <!-- 2 & 3. HR + PC Launcher -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="order-hr" class="block text-xs font-bold tracking-widest text-guildGold uppercase mb-2">
-                2. Текущий HR / этап сюжета
+                2. Текущий ранг (HR) и прогресс
               </label>
-              <input type="text" id="order-hr" placeholder="Например: 1 HR, новый персонаж" class="w-full px-4 py-3 rounded-xl guild-input text-sm" />
+              <input type="text" id="order-hr" placeholder="Новый персонаж / 45 HR" class="w-full px-4 py-3 rounded-xl guild-input text-sm" />
             </div>
 
             <div>
-              <label for="order-weapon" class="block text-xs font-bold tracking-widest text-guildGold uppercase mb-2">
-                3. Оружие для статистики / билда
+              <label for="order-launcher" class="block text-xs font-bold tracking-widest text-guildGold uppercase mb-2">
+                3. ПК-сервис / лаунчер
               </label>
-              <select id="order-weapon" class="w-full px-4 py-3 rounded-xl guild-input text-sm">
-                <option value="Любое на ваш выбор">Любое на ваш выбор</option>
-                <option value="Силовой клинок (Charge Blade)">Силовой клинок (Charge Blade)</option>
-                <option value="Меч и щит (SnS)">Меч и щит (SnS)</option>
-                <option value="Длинный меч">Длинный меч</option>
-                <option value="Двуручный меч">Двуручный меч</option>
-                <option value="Парные клинки">Парные клинки</option>
-                <option value="Молот">Молот</option>
-                <option value="Охотничий рог">Охотничий рог</option>
-                <option value="Копьё">Копьё</option>
-                <option value="Копьепушка">Копьепушка</option>
-                <option value="Выкидной топор">Выкидной топор</option>
-                <option value="Глефа насекомых">Глефа насекомых</option>
-                <option value="Лук">Лук</option>
-                <option value="Лёгкое лукорудие">Лёгкое лукорудие</option>
-                <option value="Тяжёлое лукорудие">Тяжёлое лукорудие</option>
-              </select>
+              <input type="text" id="order-launcher" placeholder="Укажите ваш ПК-сервис, где куплена игра" class="w-full px-4 py-3 rounded-xl guild-input text-sm" />
             </div>
           </div>
 
-          <!-- Steam Login Method Toggle -->
+          <!-- 4. Weapon -->
+          <div>
+            <label for="order-weapon" class="block text-xs font-bold tracking-widest text-guildGold uppercase mb-2">
+              4. Оружие для статистики и билда
+            </label>
+            <select id="order-weapon" class="w-full px-4 py-3 rounded-xl guild-input text-sm">
+              <option value="Любое (на усмотрение бустера)">Любое (на усмотрение бустера)</option>
+              <option value="Силовой клинок (Charge Blade)">Силовой клинок (Charge Blade)</option>
+              <option value="Меч и щит (SnS)">Меч и щит (SnS)</option>
+              <option value="Двуручный меч">Двуручный меч</option>
+              <option value="Длинный меч">Длинный меч</option>
+              <option value="Парные клинки">Парные клинки</option>
+              <option value="Молот">Молот</option>
+              <option value="Охотничий рог">Охотничий рог</option>
+              <option value="Копьё">Копьё</option>
+              <option value="Копьепушка">Копьепушка</option>
+              <option value="Выкидной топор">Выкидной топор</option>
+              <option value="Глефа насекомых">Глефа насекомых</option>
+              <option value="Лёгкое лукорудие">Лёгкое лукорудие</option>
+              <option value="Тяжёлое лукорудие">Тяжёлое лукорудие</option>
+              <option value="Лук">Лук</option>
+            </select>
+          </div>
+
+          <!-- 5. Payment Method Toggle -->
           <div>
             <label class="block text-xs font-bold tracking-widest text-guildGold uppercase mb-2.5">
-              4. Удобный способ входа в Steam
+              5. Предпочтительный способ оплаты
             </label>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <input type="radio" name="loginMethod" id="login-qr" value="По QR-коду Steam" class="sr-only service-radio" checked />
-                <label for="login-qr" class="block px-4 py-3 rounded-xl border border-white/10 bg-obsidian/70 text-sm font-medium text-gray-200 cursor-pointer transition-all text-center">
-                  По QR-коду Steam
+                <input type="radio" name="payMethod" id="pay-playerok" value="Playerok" class="sr-only service-radio" checked />
+                <label for="pay-playerok" class="block px-4 py-3 rounded-xl border border-white/10 bg-obsidian/70 text-sm font-medium text-parchment cursor-pointer transition-all text-center">
+                  Playerok
                 </label>
               </div>
               <div>
-                <input type="radio" name="loginMethod" id="login-pass" value="Логин и временный пароль" class="sr-only service-radio" />
-                <label for="login-pass" class="block px-4 py-3 rounded-xl border border-white/10 bg-obsidian/70 text-sm font-medium text-gray-200 cursor-pointer transition-all text-center">
-                  Логин и временный пароль
+                <input type="radio" name="payMethod" id="pay-yoomoney" value="Напрямую (ЮMoney)" class="sr-only service-radio" />
+                <label for="pay-yoomoney" class="block px-4 py-3 rounded-xl border border-white/10 bg-obsidian/70 text-sm font-medium text-parchment cursor-pointer transition-all text-center">
+                  Напрямую (ЮMoney)
                 </label>
               </div>
             </div>
           </div>
 
-          <!-- Optional Comment -->
+          <!-- 6. Login Method Toggle -->
+          <div>
+            <label class="block text-xs font-bold tracking-widest text-guildGold uppercase mb-2.5">
+              6. Удобный способ входа
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <input type="radio" name="loginMethod" id="login-pass" value="Временный логин/пароль" class="sr-only service-radio" checked />
+                <label for="login-pass" class="block px-4 py-3 rounded-xl border border-white/10 bg-obsidian/70 text-sm font-medium text-parchment cursor-pointer transition-all text-center">
+                  Временный логин/пароль
+                </label>
+              </div>
+              <div>
+                <input type="radio" name="loginMethod" id="login-qr" value="QR-код / код подтверждения" class="sr-only service-radio" />
+                <label for="login-qr" class="block px-4 py-3 rounded-xl border border-white/10 bg-obsidian/70 text-sm font-medium text-parchment cursor-pointer transition-all text-center">
+                  QR-код / код подтверждения
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Comment -->
           <div>
             <label for="order-comment" class="block text-xs font-bold tracking-widest text-guildGold uppercase mb-2">
-              5. Комментарий (по желанию)
+              7. Дополнительный комментарий
             </label>
-            <textarea id="order-comment" rows="2" placeholder="Дополнительные пожелания по заказу..." class="w-full px-4 py-3 rounded-xl guild-input text-sm resize-none"></textarea>
+            <textarea id="order-comment" rows="2" placeholder="Нужный монстр, количество охот, пожелания по броне..." class="w-full px-4 py-3 rounded-xl guild-input text-sm resize-none"></textarea>
           </div>
         </div>
 
@@ -1104,11 +1143,11 @@
         <div class="lg:col-span-5 p-6 sm:p-7 rounded-2xl bg-gradient-to-b from-slateCard to-obsidian border border-guildGold/30 flex flex-col justify-between space-y-5 lg:sticky lg:top-24">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-bold tracking-widest text-guildGoldBright uppercase">Предпросмотр сообщения</span>
-              <span class="text-[11px] text-gray-400 font-mono" data-tg-handle>@YOUR_TELEGRAM</span>
+              <span class="text-xs font-bold tracking-widest text-guildGoldBright uppercase">Предпросмотр заявки</span>
+              <span class="text-[11px] text-ash font-mono" data-tg-handle>@YOUR_TELEGRAM</span>
             </div>
 
-            <pre id="order-preview" class="whitespace-pre-wrap font-sans text-sm text-gray-200 bg-obsidian/90 border border-white/10 rounded-xl p-4 leading-relaxed min-h-[200px]"></pre>
+            <pre id="order-preview" class="whitespace-pre-wrap font-sans text-sm text-parchment bg-obsidian/90 border border-white/10 rounded-xl p-4 leading-relaxed min-h-[220px]"></pre>
           </div>
 
           <div class="space-y-3">
@@ -1116,164 +1155,66 @@
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
               </svg>
-              Открыть в Telegram
+              Отправить в Telegram
             </a>
             <button id="order-copy-btn" type="button" class="flex items-center justify-center gap-2 w-full py-3 px-5 rounded-xl btn-outline-gold text-sm font-semibold cursor-pointer">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
               </svg>
-              Скопировать текст
+              <span id="order-copy-label">Скопировать текст заявки</span>
             </button>
+            <p class="text-xs text-ash text-center pt-1">
+              Отвечаю в Telegram в течение рабочего дня (МСК).
+            </p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="guild-divider"></div>
-  </div>
-
-  <!-- ==================== FAQ ACCORDION ==================== -->
-  <section id="faq" class="py-16 sm:py-24">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-10 reveal">
-        <div class="text-xs font-bold tracking-[0.22em] text-guildGold uppercase mb-2">Ответы</div>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wider text-white">
-          Частые вопросы
-        </h2>
-      </div>
-
-      <div class="space-y-3 reveal" id="faq-list">
-        <!-- Q1 -->
-        <div class="faq-item rounded-xl bg-slateDark/90 border border-guildGold/20 overflow-hidden" data-open="true">
-          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-white hover:text-guildGoldBright transition-colors cursor-pointer">
-            <span>Кто играет на аккаунте и как происходит вход?</span>
-            <svg class="faq-chevron w-5 h-5 text-guildGold shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-          <div class="faq-content">
-            <div class="overflow-hidden">
-              <p class="px-5 pb-4 text-sm text-gray-400 leading-relaxed">
-                Ручной буст командой из 1-2 человек по мере загруженности. Зайти можно по QR-коду Steam без передачи пароля или по временному паролю. Аккаунт используется строго в Monster Hunter Wilds и только под ваш заказ.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Q2 -->
-        <div class="faq-item rounded-xl bg-slateDark/90 border border-guildGold/20 overflow-hidden" data-open="false">
-          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-white hover:text-guildGoldBright transition-colors cursor-pointer">
-            <span>Можно ли выбрать оружие, на котором будет идти буст?</span>
-            <svg class="faq-chevron w-5 h-5 text-guildGold shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-          <div class="faq-content">
-            <div class="overflow-hidden">
-              <p class="px-5 pb-4 text-sm text-gray-400 leading-relaxed">
-                Да, можете заранее указать оружие, чтобы именно оно росло в статистике профиля. В бусте 1-100 HR дополнительно соберу и сохраню в наборе снаряжения 1 готовый билд на любое оружие на ваш выбор.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Q3 -->
-        <div class="faq-item rounded-xl bg-slateDark/90 border border-guildGold/20 overflow-hidden" data-open="false">
-          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-white hover:text-guildGoldBright transition-colors cursor-pointer">
-            <span>Затрагиваются ли побочные задания?</span>
-            <svg class="faq-chevron w-5 h-5 text-guildGold shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-          <div class="faq-content">
-            <div class="overflow-hidden">
-              <p class="px-5 pb-4 text-sm text-gray-400 leading-relaxed">
-                Нет. Я прохожу строго то, что входит в выбранный заказ. Побочный контент и дополнительные задания остаются нетронутыми для вашей собственной игры.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Q4 -->
-        <div class="faq-item rounded-xl bg-slateDark/90 border border-guildGold/20 overflow-hidden" data-open="false">
-          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-white hover:text-guildGoldBright transition-colors cursor-pointer">
-            <span>Почему сроки на комбо и 1-100 HR указаны диапазоном?</span>
-            <svg class="faq-chevron w-5 h-5 text-guildGold shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-          <div class="faq-content">
-            <div class="overflow-hidden">
-              <p class="px-5 pb-4 text-sm text-gray-400 leading-relaxed">
-                Итоговое время зависит от текущего прогресса аккаунта, выбранного оружия, очереди других заказов, графика работы и внешних факторов вроде патчей или техработ в игре.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Q5 -->
-        <div class="faq-item rounded-xl bg-slateDark/90 border border-guildGold/20 overflow-hidden" data-open="false">
-          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-white hover:text-guildGoldBright transition-colors cursor-pointer">
-            <span>Вы работаете с PS5 или Xbox?</span>
-            <svg class="faq-chevron w-5 h-5 text-guildGold shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-          <div class="faq-content">
-            <div class="overflow-hidden">
-              <p class="px-5 pb-4 text-sm text-gray-400 leading-relaxed">
-                Нет, работаю только на ПК в Steam.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== FOOTER ==================== -->
+  <!-- ==================== 8. FOOTER ==================== -->
   <footer class="border-t border-guildGold/15 bg-obsidian/95 py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
         <div class="text-center sm:text-left">
-          <div class="font-display text-lg font-bold tracking-[0.16em] text-white">GUILD ELITE</div>
-          <div class="text-xs text-gray-400 mt-1">Monster Hunter Wilds · PC / Steam</div>
+          <div class="font-display text-lg font-bold tracking-[0.16em] text-parchment">GUILD ELITE • Monster Hunter Wilds PC</div>
+          <div class="text-xs text-ash mt-1">Ручной буст командой из 1-2 человек</div>
         </div>
 
-        <a href="#" data-tg-link class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-slateCard border border-guildGold/30 text-sm font-semibold text-guildGoldBright hover:border-guildGoldBright transition-colors">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-          </svg>
-          <span data-tg-handle>@YOUR_TELEGRAM</span>
-        </a>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="#" data-tg-link class="px-4 py-2 rounded-lg bg-slateCard border border-guildGold/25 text-xs font-semibold text-guildGoldBright hover:border-guildGoldBright transition-colors">
+            Telegram
+          </a>
+          <a href="#" data-playerok-link target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-slateCard border border-white/10 text-xs font-semibold text-parchment hover:border-guildGold/40 transition-colors">
+            Playerok
+          </a>
+          <a href="#" data-yoomoney-link target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-slateCard border border-white/10 text-xs font-semibold text-parchment hover:border-guildGold/40 transition-colors">
+            ЮMoney
+          </a>
+        </div>
       </div>
 
       <div class="mt-8 pt-6 border-t border-white/5 text-center sm:text-left text-xs text-gray-500">
-        Неофициальный сервис услуг игроков. Monster Hunter Wilds является товарным знаком Capcom.
+        Guild Elite является независимым сервисом и не связан с компанией Capcom. Monster Hunter Wilds является товарным знаком Capcom.
       </div>
     </div>
   </footer>
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
-    /**
-     * ============================================================
-     * НАСТРОЙКИ КОНТАКТОВ (поменяйте только telegramUsername)
-     * ============================================================
-     */
     const CONFIG = {
-      telegramUsername: 'ungweliantee', // Впишите свой логин Telegram без @
+      telegramUsername: 'ungweliantee', // Замените на ваш логин Telegram без @
+      playerokUrl: 'https://playerok.com/profile/nnnyr/products', // Вставьте ссылку на ваш профиль Playerok
+      yoomoneyUrl: 'https://yoomoney.ru/fundraise/1MCDH31H7OA.261224'
     };
 
-    // 1. Apply Telegram links & handles across the page
-    function initTelegramLinks() {
+    // 1. Apply dynamic links from CONFIG
+    function initConfigLinks() {
       const cleanUser = CONFIG.telegramUsername.replace(/^@/, '').trim();
-      const baseUrl = `https://t.me/${cleanUser}`;
+      const tgUrl = `https://t.me/${cleanUser}`;
 
       document.querySelectorAll('[data-tg-link]').forEach((el) => {
-        el.setAttribute('href', baseUrl);
+        el.setAttribute('href', tgUrl);
         el.setAttribute('target', '_blank');
         el.setAttribute('rel', 'noopener noreferrer');
       });
@@ -1281,9 +1222,17 @@
       document.querySelectorAll('[data-tg-handle]').forEach((el) => {
         el.textContent = `@${cleanUser}`;
       });
+
+      document.querySelectorAll('[data-playerok-link]').forEach((el) => {
+        el.setAttribute('href', CONFIG.playerokUrl);
+      });
+
+      document.querySelectorAll('[data-yoomoney-link]').forEach((el) => {
+        el.setAttribute('href', CONFIG.yoomoneyUrl);
+      });
     }
 
-    // 2. Mobile Drawer Navigation
+    // 2. Mobile Menu Toggle
     function initMobileMenu() {
       const btn = document.getElementById('mobile-menu-btn');
       const menu = document.getElementById('mobile-menu');
@@ -1300,7 +1249,7 @@
       });
     }
 
-    // 3. Directional Hover Sheen on Guild Cards
+    // 3. Directional Hover Sheen on Cards
     function initCardSheen() {
       document.querySelectorAll('.guild-card').forEach((card) => {
         card.addEventListener('mousemove', (e) => {
@@ -1311,24 +1260,7 @@
       });
     }
 
-    // 4. Subtle 3D Tilt on Hero Guild Card
-    function initHeroTilt() {
-      const card = document.getElementById('hero-tilt-card');
-      if (!card || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg)`;
-      });
-
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
-      });
-    }
-
-    // 5. Scroll Reveal via IntersectionObserver
+    // 4. Scroll Reveal Animation
     function initScrollReveal() {
       const els = document.querySelectorAll('.reveal');
       if (!('IntersectionObserver' in window)) {
@@ -1344,15 +1276,14 @@
             }
           });
         },
-        { threshold: 0.12 }
+        { threshold: 0.1 }
       );
       els.forEach((el) => obs.observe(el));
     }
 
-    // 6. Live Moscow Time (UTC+3) & Working Hours Status
+    // 5. Live Moscow Time (UTC+3) & Working Hours Status
     function updateMskStatus() {
       const now = new Date();
-      // Calculate UTC+3 reliably regardless of user's local timezone
       const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
       const msk = new Date(utcMs + 3 * 3600000);
 
@@ -1366,114 +1297,112 @@
         ? hour >= 11 && hour < 23
         : hour >= 18 && hour < 22;
 
-      const dots = document.querySelectorAll('[data-msk-dot]');
-      const clocks = document.querySelectorAll('[data-msk-clock]');
-      const text = document.getElementById('msk-status-text');
-
-      clocks.forEach((el) => {
-        el.textContent = `${hrs}:${mins} МСК`;
+      document.querySelectorAll('[data-msk-clock]').forEach((el) => {
+        el.textContent = `${hrs}:${mins}`;
       });
 
-      dots.forEach((dot) => {
+      document.querySelectorAll('[data-msk-dot]').forEach((dot) => {
         dot.className = isWorkingHours
-          ? 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse'
-          : 'w-2.5 h-2.5 rounded-full bg-guildGoldBright';
+          ? 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse'
+          : 'w-2 h-2 rounded-full bg-amber-400';
       });
 
-      if (text) {
-        text.textContent = isWorkingHours
-          ? 'Сейчас в игре (рабочие часы)'
-          : 'На связи в Telegram 24/7';
-      }
+      document.querySelectorAll('[data-msk-status-short]').forEach((el) => {
+        el.textContent = isWorkingHours
+          ? 'В работе (МСК)'
+          : 'Вне рабочих часов (МСК)';
+      });
     }
 
-    // 7. Interactive Telegram Order Builder
+    // 6. Interactive Telegram Order Builder
     function initOrderBuilder() {
       const serviceRadios = document.querySelectorAll('input[name="service"]');
+      const payRadios = document.querySelectorAll('input[name="payMethod"]');
       const loginRadios = document.querySelectorAll('input[name="loginMethod"]');
-      const monsterWrap = document.getElementById('monster-field-wrap');
-      const monsterInput = document.getElementById('order-monster');
       const hrInput = document.getElementById('order-hr');
+      const launcherInput = document.getElementById('order-launcher');
       const weaponSelect = document.getElementById('order-weapon');
       const commentInput = document.getElementById('order-comment');
       const previewEl = document.getElementById('order-preview');
       const sendBtn = document.getElementById('order-send-tg');
       const copyBtn = document.getElementById('order-copy-btn');
+      const copyLabel = document.getElementById('order-copy-label');
 
-      function getSelectedValue(nodeList) {
-        const checked = Array.from(nodeList).find((r) => r.checked);
-        return checked ? checked.value : '';
+      function getChecked(nodeList) {
+        const found = Array.from(nodeList).find((r) => r.checked);
+        return found ? found.value : '';
       }
 
       function buildMessage() {
-        const service = getSelectedValue(serviceRadios);
-        const login = getSelectedValue(loginRadios);
-        const needsMonster =
-          service.includes('закалённого') || service.includes('архизакалённых');
-
-        if (monsterWrap) {
-          monsterWrap.classList.toggle('hidden', !needsMonster);
-        }
+        const service = getChecked(serviceRadios);
+        const pay = getChecked(payRadios);
+        const login = getChecked(loginRadios);
+        const hr = hrInput.value.trim() || 'уточню в чате';
+        const launcher = launcherInput.value.trim() || 'уточню в чате';
+        const weapon = weaponSelect.value;
+        const comment = commentInput.value.trim();
 
         const lines = [
-          'Привет! Хочу заказать буст в Monster Hunter Wilds (PC / Steam):',
+          'Привет! Хочу оформить заявку в Monster Hunter Wilds (PC):',
           '',
-          `• Услуга: ${service}`,
+          `- Услуга: ${service}`,
+          `- Текущий HR / прогресс: ${hr}`,
+          `- ПК-сервис / лаунчер: ${launcher}`,
+          `- Оружие: ${weapon}`,
+          `- Способ оплаты: ${pay}`,
+          `- Способ входа: ${login}`,
         ];
 
-        if (needsMonster && monsterInput.value.trim()) {
-          lines.push(`• Монстр / кол-во охот: ${monsterInput.value.trim()}`);
+        if (comment) {
+          lines.push(`- Комментарий: ${comment}`);
         }
 
-        lines.push(`• Текущий HR / сюжет: ${hrInput.value.trim() || 'уточню в чате'}`);
-        lines.push(`• Оружие: ${weaponSelect.value}`);
-        lines.push(`• Вход в Steam: ${login}`);
-
-        if (commentInput.value.trim()) {
-          lines.push(`• Комментарий: ${commentInput.value.trim()}`);
-        }
-
-        const text = lines.join('\n');
-        previewEl.textContent = text;
+        const msg = lines.join('\n');
+        previewEl.textContent = msg;
 
         const cleanUser = CONFIG.telegramUsername.replace(/^@/, '').trim();
-        sendBtn.href = `https://t.me/${cleanUser}?text=${encodeURIComponent(text)}`;
+        sendBtn.href = `https://t.me/${cleanUser}?text=${encodeURIComponent(msg)}`;
       }
 
-      // Bind listeners
       serviceRadios.forEach((r) => r.addEventListener('change', buildMessage));
+      payRadios.forEach((r) => r.addEventListener('change', buildMessage));
       loginRadios.forEach((r) => r.addEventListener('change', buildMessage));
-      [monsterInput, hrInput, weaponSelect, commentInput].forEach((el) => {
+      [hrInput, launcherInput, weaponSelect, commentInput].forEach((el) => {
         if (el) el.addEventListener('input', buildMessage);
       });
 
-      // Service Card "Заказать эту услугу" buttons
+      // Clicking any service card button selects it and scrolls smoothly to builder
       document.querySelectorAll('[data-select-service]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const targetService = btn.getAttribute('data-select-service');
+          const target = btn.getAttribute('data-select-service');
           serviceRadios.forEach((r) => {
-            if (r.value === targetService) r.checked = true;
+            if (r.value === target) r.checked = true;
           });
           buildMessage();
-          const orderSection = document.getElementById('order');
-          if (orderSection) {
-            orderSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const orderSec = document.getElementById('order');
+          if (orderSec) {
+            orderSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
         });
       });
 
-      // Copy to clipboard using execCommand fallback (iFrame safe)
+      // Copy to clipboard (execCommand for iFrame compatibility)
+      let copyResetTimer = null;
       copyBtn.addEventListener('click', () => {
-        const text = previewEl.textContent;
         const ta = document.createElement('textarea');
-        ta.value = text;
+        ta.value = previewEl.textContent;
         ta.style.position = 'fixed';
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
         try {
           document.execCommand('copy');
-          showToast('Текст заявки скопирован');
+          if (copyLabel) copyLabel.textContent = 'Скопировано!';
+          showToast('Скопировано!');
+          clearTimeout(copyResetTimer);
+          copyResetTimer = setTimeout(() => {
+            if (copyLabel) copyLabel.textContent = 'Скопировать текст заявки';
+          }, 2200);
         } catch (err) {
           showToast('Не удалось скопировать текст');
         }
@@ -1494,21 +1423,10 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toast.classList.add('opacity-0', 'translate-y-4');
-      }, 2600);
+      }, 2400);
     }
 
-    // 8. FAQ Accordion
-    function initFaq() {
-      document.querySelectorAll('.faq-trigger').forEach((trigger) => {
-        trigger.addEventListener('click', () => {
-          const item = trigger.closest('.faq-item');
-          const isOpen = item.getAttribute('data-open') === 'true';
-          item.setAttribute('data-open', isOpen ? 'false' : 'true');
-        });
-      });
-    }
-
-    // 9. Hero Ember & Dust Canvas Particles (60fps, reduced-motion safe)
+    // 7. Hero Embers & Dust Canvas Animation
     function initHeroCanvas() {
       const canvas = document.getElementById('hero-canvas');
       if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1523,15 +1441,15 @@
       }
 
       function createParticles() {
-        const count = Math.min(48, Math.floor((width * height) / 22000));
+        const count = Math.min(44, Math.floor((width * height) / 24000));
         particles = Array.from({ length: count }, () => ({
           x: Math.random() * width,
           y: Math.random() * height,
-          r: Math.random() * 1.9 + 0.6,
-          vx: (Math.random() - 0.35) * 0.35,
-          vy: -(Math.random() * 0.45 + 0.15),
-          alpha: Math.random() * 0.55 + 0.15,
-          isEmber: Math.random() > 0.45,
+          r: Math.random() * 1.8 + 0.6,
+          vx: (Math.random() - 0.35) * 0.3,
+          vy: -(Math.random() * 0.4 + 0.15),
+          alpha: Math.random() * 0.5 + 0.15,
+          isGold: Math.random() > 0.42,
         }));
       }
 
@@ -1549,9 +1467,9 @@
 
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = p.isEmber
-            ? `rgba(240, 201, 120, ${p.alpha})`
-            : `rgba(229, 57, 53, ${p.alpha * 0.7})`;
+          ctx.fillStyle = p.isGold
+            ? `rgba(242, 210, 139, ${p.alpha})`
+            : `rgba(224, 62, 62, ${p.alpha * 0.65})`;
           ctx.fill();
         }
         requestAnimationFrame(animate);
@@ -1566,17 +1484,15 @@
       });
     }
 
-    // Boot everything on load
+    // Boot on DOM ready & window load
     window.addEventListener('DOMContentLoaded', () => {
-      initTelegramLinks();
+      initConfigLinks();
       initMobileMenu();
       initCardSheen();
-      initHeroTilt();
       initScrollReveal();
       updateMskStatus();
-      setInterval(updateMskStatus, 30000);
+      setInterval(updateMskStatus, 60000);
       initOrderBuilder();
-      initFaq();
     });
 
     window.addEventListener('load', () => {
